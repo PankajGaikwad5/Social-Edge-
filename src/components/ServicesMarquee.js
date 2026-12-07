@@ -22,7 +22,7 @@ function Row() {
             strokeWidth={1.5}
             className="marquee-star mx-8 text-edge-stone lg:mx-12"
           />
-          <span className="whitespace-nowrap font-display text-[clamp(1.4rem,1.9vw,2.25rem)] uppercase leading-none tracking-[-0.01em] text-white">
+          <span className="whitespace-nowrap font-sans text-[clamp(1.4rem,1.9vw,2.25rem)] uppercase leading-none tracking-[-0.01em] text-white">
             {service.label}
           </span>
         </li>

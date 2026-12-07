@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Sample figures: replace with real numbers before launch
 const STATS = [
-  { value: 3, label: "Locations, 2 timezones", body: "Mumbai, Pune and Dubai, serving India, the UAE, Australia, the US, the UK and Japan." },
+  { value: 2, label: "Locations, 2 timezones", body: "Mumbai and Dubai, serving India, the UAE, Australia, the US, the UK and Japan." },
   { value: 1000, suffix: "+", label: "Brands served", body: "From boutique founders to listed companies across four countries." },
   { value: 7, suffix: "×", label: "Average ROAS", body: "Across 100+ performance accounts on Meta, Google and beyond." },
   { value: 95, suffix: "%", label: "Client retention", body: "Most brands that start with us are still with us years later." },

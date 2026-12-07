@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ChevronLeft, ChevronRight, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 
 export const NAV_LINKS = [
@@ -12,17 +13,21 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services", hasMenu: true },
   { label: "Work", href: "/work" },
   { label: "Blog", href: "/blog" },
-  { label: "Locations", href: "/locations" },
+  // No /locations page yet; this drops to the offices block inside the footer's Say Hello section
+  { label: "Locations", href: "#offices", anchor: true },
   { label: "Contact", href: "/contact" },
 ];
 
 export const SERVICES = [
   { label: "Social Media Management", href: "/services/social-media" },
-  { label: "Performance Marketing", href: "/services/performance-marketing" },
-  { label: "Content & Video Production", href: "/services/content-production" },
-  { label: "Branding & Design", href: "/services/branding" },
-  { label: "Influencer Marketing", href: "/services/influencer-marketing" },
-  { label: "Web Development", href: "/services/web-development" },
+  { label: "Paid Media & Advertising", href: "/services/performance-marketing" },
+  { label: "Content Strategy", href: "/services/content-production" },
+  { label: "Graphic Design", href: "/services/branding" },
+  { label: "Brand & Influencer Collaborations", href: "/services/influencer-marketing" },
+  { label: "Personal Branding", href: "/services/web-development" },
+  { label: "Video Production", href: "/services/video-production" },
+  { label: "Creative Direction", href: "/services/creative-direction" },
+  { label: "Website Development", href: "/services/website-development" },
 ];
 
 export const SERVICE_GROUPS = [
@@ -75,6 +80,19 @@ const iconButton =
   "flex size-9 items-center sm:size-9.5 justify-center rounded-full border border-white/20 text-white transition-colors duration-300 hover:border-white/50";
 
 const linkText = "text-[13px] font-medium uppercase tracking-[0.02em] text-white transition-colors duration-300 hover:text-edge-stone";
+
+// Lenis owns the scroll, so an anchor href alone would not move the page smoothly
+function useOfficesJump() {
+  const lenis = useLenis();
+  return (e) => {
+    const el = document.getElementById("offices");
+    if (!el) return;
+    e.preventDefault();
+    const y = el.getBoundingClientRect().top + window.scrollY - 110;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  };
+}
 
 function Logo() {
   return (
@@ -285,6 +303,7 @@ const mobileRow = "flex w-full items-center justify-between border-b border-whit
 
 // Drill-down: main links → service groups → a group's links
 function MobileMenu({ onNavigate }) {
+  const jumpToOffices = useOfficesJump();
   const [path, setPath] = useState([]);
   const [dir, setDir] = useState(1);
 
@@ -325,7 +344,10 @@ function MobileMenu({ onNavigate }) {
                   ) : (
                     <Link
                       href={link.href}
-                      onClick={onNavigate}
+                      onClick={(e) => {
+                        if (link.anchor) jumpToOffices(e);
+                        onNavigate();
+                      }}
                       className="block border-b border-white/10 py-4 font-display text-3xl text-white"
                     >
                       {link.label}
@@ -375,6 +397,7 @@ function MobileMenu({ onNavigate }) {
 }
 
 export default function Navbar() {
+  const jumpToOffices = useOfficesJump();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -396,6 +419,7 @@ export default function Navbar() {
                 <li key={link.href} className="flex items-center">
                   <Link
                     href={link.href}
+                    onClick={link.anchor ? jumpToOffices : undefined}
                     className={linkText}
                   >
                     {link.label}

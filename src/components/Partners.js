@@ -4,17 +4,17 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { BadgeCheck, ChartColumnIncreasing, Infinity as InfinityIcon, ShoppingBag, Target } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Monochrome wordmarks; swap for the official partner badge files in /public/logos once approved
+// Industry associations. Only the first is confirmed; 02-04 are placeholders. Every entry still
+// shows a lucide mark standing in for the official logo file (drop those in /public/logos).
 const PARTNERS = [
-  { name: "Shopify", line: "partners", Icon: ShoppingBag },
-  { name: "Google Ads", line: "Certified Partner", Icon: Target },
-  { name: "Google", line: "Analytics", Icon: ChartColumnIncreasing },
-  { name: "Google", line: "Partner", Icon: BadgeCheck },
-  { name: "Meta", line: "Business Partner", Icon: InfinityIcon },
+  { name: "Design Milestone", line: "Official logo", Icon: BadgeCheck },
+  { name: "Partner 02", line: "Official logo", Icon: BadgeCheck },
+  { name: "Partner 03", line: "Official logo", Icon: BadgeCheck },
+  { name: "Partner 04", line: "Official logo", Icon: BadgeCheck },
 ];
 
 export default function Partners() {
@@ -42,10 +42,10 @@ export default function Partners() {
     <section ref={rootRef} className="border-y border-graphite/50 bg-edge-black px-6 pb-8 pt-10 sm:pb-11 sm:pt-12 lg:px-10">
       <div className="mx-auto max-w-372">
         <p className="partners-eyebrow text-[11px] font-medium uppercase tracking-[0.28em] text-concrete">
-          Certified &amp; partnered with
+          Our industry associations
         </p>
 
-        <ul className="no-scrollbar -mx-6 mt-6 flex items-center gap-9 overflow-x-auto px-6 sm:mx-0 sm:mt-7 sm:grid sm:grid-cols-3 sm:gap-x-8 sm:gap-y-9 sm:overflow-visible sm:px-0 lg:flex lg:justify-between">
+        <ul className="no-scrollbar -mx-6 mt-6 flex items-center gap-9 overflow-x-auto px-6 sm:mx-0 sm:mt-7 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-9 sm:overflow-visible sm:px-0 lg:flex lg:justify-between">
           {PARTNERS.map(({ name, line, Icon }) => (
             <li
               key={name + line}

@@ -10,7 +10,7 @@ import SayHello from "@/components/SayHello";
 export const metadata = {
   title: "About | Social Edge",
   description:
-    "Social Edge is an in-house marketing team across Mumbai, Pune and Dubai, redefining trust in marketing with transparent processes and measurable results.",
+    "Social Edge is an in-house marketing team across Mumbai and Dubai, redefining trust in marketing with transparent processes and measurable results.",
 };
 
 export default function AboutPage() {

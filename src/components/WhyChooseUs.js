@@ -12,22 +12,36 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const PILLARS = [
-  { title: "Marketing", body: "Strategic campaigns that build visibility, engagement and growth." },
-  { title: "Creative Direction", body: "Distinctive visual identities shaped by vision and purpose." },
-  { title: "Content & Strategy", body: "Meaningful storytelling backed by thoughtful strategy." },
-  { title: "Video Production", body: "Compelling films that bring brand stories to life." },
+  {
+    title: "Strategy & Marketing",
+    body: "Building recognition, growing audiences and creating business opportunities within the design industry.",
+  },
+  {
+    title: "Design & Creative Direction",
+    body: "Giving every design practice and brand a digital identity as distinctive as its work.",
+  },
+  {
+    title: "Social Media & Storytelling",
+    body: "From project stories to founder-led content, we build a presence that goes beyond the portfolio.",
+  },
+  {
+    title: "Content & Film Production",
+    body: "Capturing spaces, design processes, products and the people behind them.",
+  },
 ];
 
-// Desktop line breaks follow the design; full lines are justified, sentence ends stay ragged
-const COPY_LINES = [
-  { text: "Our approach is deeply data-driven, combining strategic insight with", justify: true },
-  { text: "creative execution to craft campaigns that resonate and perform." },
-  { text: "We engage closely with each client to understand their unique", justify: true },
-  { text: "story and business goals, tailoring every strategy to drive bold,", justify: true },
-  { text: "authentic growth." },
+// Set as flowing paragraphs with a ragged right edge, like the reference
+const COPY_PARAGRAPHS = [
+  "At Social Edge, we work with the people who design spaces, the brands that furnish them and the industry that brings it all together.",
+  "From building an architect's personal brand to positioning a design studio, launching a furniture collection or taking an industry event digital, we understand what it takes to be relevant in this space.",
+  "We bring strategy, design, content, production and marketing together, with a clear understanding of how the AID industry thinks, operates and grows.",
 ];
 
-const BADGE_TEXT = "MARKETING • CREATIVE • CONTENT • VIDEO • ";
+// The ring path is a circle of r=58, so its circumference is 2 x pi x r. Setting textLength to it spreads the
+// label evenly round the whole circle instead of leaving a dead arc when the text is short.
+const RING_LENGTH = 2 * Math.PI * 58;
+
+const BADGE_TEXT = "THINK • CREATE • CONNECT • CONVERT • ";
 
 // Each headline line is masked so its text can rise into place
 function Line({ children }) {
@@ -68,7 +82,9 @@ function RotatingBadge() {
           <path id="why-badge-path" d="M72,72 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0" />
         </defs>
         <text className="fill-mist font-sans text-[10.5px] font-medium tracking-[0.32em]">
-          <textPath href="#why-badge-path">{BADGE_TEXT}</textPath>
+          <textPath href="#why-badge-path" textLength={RING_LENGTH} lengthAdjust="spacing">
+            {BADGE_TEXT}
+          </textPath>
         </text>
       </svg>
 
@@ -253,17 +269,16 @@ export default function WhyChooseUs() {
             <span className="relative flex size-3 items-center justify-center rounded-full border border-edge-stone/40">
               <span className="why-eyebrow-dot size-1.5 rounded-full bg-edge-stone" />
             </span>
-            Why visionary brands choose us?
+            The difference
           </p>
 
           <h2 className="why-heading mt-8 font-display text-[9vw] uppercase leading-[0.98] tracking-tight text-white sm:text-[clamp(3rem,4.6vw,5.5rem)]">
-            {/* Two short statements, the second set in stone and given a little air above it */}
-            <Line>A distinct</Line>
-            <Line>perspective.</Line>
-            <span className="mt-[0.1em] block text-edge-stone-60">
-              <Line>A more</Line>
-              <Line>considered</Line>
-              <Line>approach.</Line>
+            {/* Two short statements, the second set in stone; leading stays even across all four lines */}
+            <Line>We understand</Line>
+            <Line>the design.</Line>
+            <span className="block text-edge-stone-60">
+              <Line>And the business</Line>
+              <Line>behind it.</Line>
             </span>
           </h2>
 
@@ -287,16 +302,13 @@ export default function WhyChooseUs() {
         </div>
 
         <div className="lg:pt-9">
-          <p className="why-copy font-display text-[clamp(1.05rem,1.25vw,1.5rem)] leading-normal text-white">
-            {COPY_LINES.map((line) => (
-              <span
-                key={line.text}
-                className={cn("lg:block", line.justify && "lg:[text-align-last:justify]")}
-              >
-                {line.text}{" "}
-              </span>
+          <div className="why-copy font-display text-[clamp(1.05rem,1.25vw,1.5rem)] leading-normal text-white">
+            {COPY_PARAGRAPHS.map((text, i) => (
+              <p key={text} className={cn(i > 0 && "mt-5")}>
+                {text}
+              </p>
             ))}
-          </p>
+          </div>
 
           <div className="why-cards mt-10 grid grid-cols-2 gap-2.5 sm:gap-3">
             {PILLARS.map((pillar, i) => (

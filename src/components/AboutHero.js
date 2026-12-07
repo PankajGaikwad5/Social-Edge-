@@ -85,17 +85,17 @@ export default function AboutHero() {
 
             <h1 className="mt-8 font-display text-[13vw] leading-none tracking-[-0.02em] sm:text-[clamp(3.25rem,5vw,6rem)]">
               <span className="block overflow-hidden pb-[0.12em]">
-                <span className="about-line-inner block text-white">Redefining trust</span>
+                <span className="about-line-inner block text-white">Social media for</span>
               </span>
               <span className="-mt-[0.12em] block overflow-hidden pb-[0.14em]">
-                <span className="about-line-inner block text-edge-stone-60">in marketing.</span>
+                <span className="about-line-inner block text-edge-stone-60">the design industry.</span>
               </span>
             </h1>
 
             <p className="about-copy mt-6 max-w-[36rem] font-display text-[clamp(1.1rem,1.05vw,1.3rem)] leading-[1.6] text-concrete">
-              An in-house team across Mumbai, Pune and Dubai, working with brands in India, the UAE, Australia and
-              the US, from founder-led labels to listed companies. Transparent processes, honest communication,
-              results you can measure.
+              We work with architects, interior designers and design-led brands to share the thinking behind
+              their work. Our team plans, produces and publishes the content, then uses what we learn from its
+              performance to shape what comes next.
             </p>
 
             <Magnetic className="about-cta mt-5">
@@ -134,6 +134,23 @@ export default function AboutHero() {
               preload="metadata"
               className="absolute inset-0 size-full object-cover"
             />
+
+            <div
+              aria-hidden="true"
+              className="wall-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-[45%]"
+            />
+
+            <div className="about-credit pointer-events-none absolute bottom-5 right-5 max-w-[62%] text-right lg:bottom-6 lg:right-6">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-edge-stone">
+                Karan Desai | Architecture + Design
+              </p>
+              <p className="mt-2 font-display text-[clamp(1.5rem,2vw,2.25rem)] leading-none text-white">
+                20.3K to 73.1K
+              </p>
+              <p className="mt-1.5 text-[11px] font-medium leading-snug text-white/80">
+                Instagram followers in under a year
+              </p>
+            </div>
 
             <button
               type="button"

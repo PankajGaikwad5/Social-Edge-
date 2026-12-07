@@ -101,7 +101,7 @@ const BEHIND_COPY = [true, true, false, false, false];
 // How far (px) every column travels across the whole pinned scroll, on top of its drift.
 const SCROLL_TRAVEL = 3830;
 
-const WORDS = ["Campaigns", "Content", "Reels", "Branding", "Growth"];
+const WORDS = ["Seen.", "Discovered.", "Recognised.", "Discussed.", "Remembered."];
 
 // Scroll steps live in lib/heroTimeline.js
 
@@ -206,8 +206,10 @@ function FilmTile({ tile, progress, film, soundOn }) {
       dy: stage.height / 2 - cy,
       w,
       h,
-      W: stage.width,
-      H: stage.height,
+      // Scaling a tile up multiplies any sub-pixel rounding, which left a hairline of the wall
+      // showing past the film. The stage clips, so overshooting it a little is free.
+      W: stage.width + COVER_BLEED,
+      H: stage.height + COVER_BLEED,
       // Only the copy parked at the centre expands; the other copy is a tile set away
       active: w > 0 && Math.abs(stage.height / 2 - cy) < h / 2,
     };
@@ -413,6 +415,9 @@ function MediaColumn({ column, progress, dimmed, isDesktop, className, film, sou
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
+// Extra px the expanded film covers beyond the stage on each axis (see FilmTile.measure)
+const COVER_BLEED = 32;
+
 const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
@@ -524,25 +529,25 @@ function DesktopHero() {
             >
               <Award size={10} strokeWidth={2} className="text-edge-stone" />
               <span className="text-[10px] font-semibold uppercase tracking-wider text-white">
-                #1 for growth-driven brands
+                #1 CHOICE FOR DESIGN-LED BRANDS
               </span>
             </motion.div>
 
             <motion.h1 {...fadeUp(0.35)} className="mt-6 font-display font-normal text-white">
-              <span className="block text-[clamp(2rem,3.46vw,4.5rem)] leading-[1.15]">
-                We help businesses with
+              <span className="block whitespace-nowrap text-[clamp(1.7rem,2.95vw,3.85rem)] leading-[1.15]">
+                Good design deserves to be
               </span>
-              <span className="mt-[0.12em] block min-h-[1.1em] whitespace-nowrap text-[clamp(3.75rem,10vw,13rem)] leading-[1.1] text-edge-stone">
+              <span className="mt-[0.12em] block min-h-[1.1em] whitespace-nowrap font-sans text-[clamp(3.15rem,8.4vw,10.9rem)] font-medium leading-[1.1] text-edge-stone">
                 <Typewriter words={WORDS} />
               </span>
             </motion.h1>
 
             <motion.p
               {...fadeUp(0.5)}
-              className="mt-4 text-[clamp(0.84rem,1vw,1.1rem)] font-medium text-white"
+              className="mt-5 text-[clamp(0.84rem,1vw,1.1rem)] font-medium text-white"
             >
-              Trusted by 1000+ brands across India, UAE, Australia, US, UK, Japan
-              and more
+              Trusted by 100+ brands across the architecture, interiors and design
+              industry.
             </motion.p>
 
             <motion.div {...fadeUp(0.65)} className="mt-8 flex flex-wrap items-center gap-2.5 sm:mt-10 sm:gap-3">
@@ -715,18 +720,18 @@ function MobileHero() {
             className="inline-flex h-6 items-center gap-1.5 rounded-full border border-white/25 bg-edge-black/40 px-2.5 backdrop-blur-sm"
           >
             <Award size={10} strokeWidth={2} className="text-edge-stone" />
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-white">#1 for growth-driven brands</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-white">#1 CHOICE FOR DESIGN-LED BRANDS</span>
           </motion.div>
 
           <motion.h1 {...fadeUp(0.35)} className="mt-4 font-display font-normal text-white">
-            <span className="block text-[clamp(1.6rem,7.4vw,2.6rem)] leading-[1.15]">We help businesses with</span>
-            <span className="block min-h-[1.15em] whitespace-nowrap text-[clamp(3rem,14.5vw,5.5rem)] leading-[1.15] text-edge-stone">
+            <span className="block text-[clamp(1.6rem,7.4vw,2.6rem)] leading-[1.15]">Good design deserves to be</span>
+            <span className="block min-h-[1.15em] whitespace-nowrap font-sans text-[clamp(3rem,14.5vw,5.5rem)] font-medium leading-[1.15] text-edge-stone">
               <Typewriter words={WORDS} />
             </span>
           </motion.h1>
 
           <motion.p {...fadeUp(0.5)} className="mt-2 text-[10.5px] font-medium leading-relaxed text-white sm:text-[13px]">
-            Trusted by 1000+ brands across India, UAE, Australia, US, UK, Japan and more
+            Trusted by 100+ brands across the architecture, interiors and design industry.
           </motion.p>
 
           <motion.div {...fadeUp(0.65)} className="mt-6 flex flex-wrap items-center gap-3">

@@ -1,5 +1,5 @@
 // Sample contact details: replace with the real inbox, numbers and profiles before launch
-export const EMAIL = "hello@socialedge.in";
+export const EMAIL = "hello@digitalsocialedge.com";
 export const WHATSAPP = "https://wa.me/919876543210";
 export const CALENDAR = "/contact#schedule";
 

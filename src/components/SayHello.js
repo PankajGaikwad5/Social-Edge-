@@ -21,19 +21,18 @@ const HOVER_INTENT_MS = 60;
 
 // Each word swaps to the opposite tone and leans into a faux italic on hover
 const HEADLINE = [
-  { words: ["You've", "built"] },
-  { words: ["something"] },
-  { words: ["real."] },
-  { words: ["Let's", "make", "it"], accent: true },
-  { words: ["impossible", "to"], accent: true },
-  { words: ["ignore."], accent: true },
+  { words: ["You're", "shaping"] },
+  { words: ["the", "world"] },
+  { words: ["of", "design."] },
+  { words: ["Let's", "make", "sure"], accent: true },
+  { words: ["the", "world"], accent: true },
+  { words: ["knows."], accent: true },
 ];
 
 // Sample offices: replace with the real numbers and addresses before launch
 
 const OFFICES = [
   { city: "Mumbai", tag: "HQ · India", zone: "Asia/Kolkata", phone: "+91 98765 43210", address: "1204, Edge House, Bandra Kurla Complex, Mumbai, Maharashtra" },
-  { city: "Pune", tag: "India", zone: "Asia/Kolkata", phone: "+91 98220 11223", address: "5th Floor, Baner Business Bay, Baner, Pune, Maharashtra" },
   { city: "Dubai", tag: "UAE", zone: "Asia/Dubai", phone: "+971 50 123 4567", address: "Office 1702, Bay Square 4, Business Bay, Dubai" },
 ];
 
@@ -208,11 +207,12 @@ export default function SayHello() {
           </p>
 
           <h2 className="hello-heading mt-8 font-display text-[9.6vw] sm:mt-10 uppercase leading-[0.93] tracking-tight sm:text-[clamp(3.25rem,4.8vw,5.75rem)]">
-            {HEADLINE.map((line) => (
-              <span key={line.words.join(" ")} className="hello-line block pb-[0.04em]">
+            {/* Static list, and two lines read "the world", so index keys are the stable choice */}
+            {HEADLINE.map((line, lineIndex) => (
+              <span key={lineIndex} className="hello-line block pb-[0.04em]">
                 <span className="hello-line-inner block">
                   {line.words.map((word, i) => (
-                    <span key={word}>
+                    <span key={i}>
                       {i > 0 && " "}
                       <HeadlineWord word={word} accent={line.accent} />
                     </span>
@@ -223,7 +223,8 @@ export default function SayHello() {
           </h2>
 
           <p className="hello-copy mt-10 max-w-[29rem] font-display text-[clamp(1.1rem,1.05vw,1.3rem)] leading-[1.6] text-concrete">
-            One message, and a real human replies within one business day with a point of view, not a sales script.
+            Whether you&apos;re building a practice, launching a collection or taking your brand in a
+            new direction, we&apos;d love to be part of what&apos;s next.
           </p>
 
           <div className="hello-actions mt-11 flex flex-wrap items-center gap-3.5">
@@ -236,7 +237,7 @@ export default function SayHello() {
                 )}
               >
                 <span className={cn("font-display text-xl sm:text-[clamp(1.5rem,1.55vw,1.9rem)] leading-none", EASE_OUT)}>
-                  Start a project
+                  Let&apos;s connect
                 </span>
                 <span
                   data-magnetic-inner
@@ -270,16 +271,13 @@ export default function SayHello() {
             >
               {EMAIL}
             </a>
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-concrete">
-              Replies within 1 business day
-            </span>
           </div>
         </div>
 
-        <div className="hello-offices">
+        <div id="offices" className="hello-offices scroll-mt-28">
           <div className="hello-rule h-px origin-left bg-graphite/60" />
           <div className="flex justify-between gap-4 pt-5 text-[11px] font-medium uppercase tracking-[0.24em] text-concrete">
-            <span>Three offices, 2 timezones</span>
+            <span>Two offices, 2 timezones</span>
             <span className="hidden sm:inline">Hover a city</span>
           </div>
           <ul className="mt-2">

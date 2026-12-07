@@ -19,107 +19,82 @@ const TILES = {
   graphite: { surface: "bg-graphite", number: "text-white/50" },
 };
 
-// Sample figures for layout — swap in real numbers before launch
+// The six service categories. Stat LABELS are the owner's; the FIGURES are still placeholders
+// waiting on real numbers from the team — swap them before launch.
 export const SERVICES = [
   {
-    title: "Social Media Marketing",
-    href: "/services/social-media",
-    body: "Amplify your brand presence and drive engagement across all major social platforms.",
+    title: "Social Media Management",
+    href: "/services/social-media-management",
+    body: "Building and managing the digital presence of design practices and brands, from the first idea to the final post and everything in between.",
     stats: [
-      { value: 2.4, decimals: 1, suffix: "B", label: "Views" },
-      { value: 640, suffix: "+", label: "Brands" },
-      { value: 12, suffix: "x", label: "Growth" },
+      { value: 120, suffix: "+", label: "Accounts managed" },
+      { value: 4.2, decimals: 1, suffix: "M+", label: "Followers added" },
+      { value: 2.4, decimals: 1, suffix: "B+", label: "Views generated" },
     ],
     tile: "stone",
   },
   {
-    title: "PR and Influencer Marketing",
+    title: "Personal Branding",
+    href: "/services/brand-launch-rebranding",
+    body: "Building a name beyond the practice. We help architects, designers and industry leaders establish their own voice and identity.",
+    stats: [
+      { value: 45, suffix: "+", label: "Personal brands managed" },
+      { value: 1.8, decimals: 1, suffix: "M+", label: "Followers added" },
+      { value: 320, suffix: "M+", label: "Impressions generated" },
+    ],
+    tile: "depth",
+  },
+  {
+    title: "Creative Direction & Design",
+    href: "/services/graphic-designing",
+    body: "Developing a visual language for brands that understand aesthetics, with original concepts, considered design and a distinct creative direction.",
+    stats: [
+      { value: 1400, suffix: "+", label: "Creatives designed" },
+      { value: 180, suffix: "+", label: "Brands worked with" },
+      { value: 260, suffix: "+", label: "Campaigns conceptualised" },
+    ],
+    tile: "ivory",
+  },
+  {
+    title: "Content & Film Production",
+    href: "/services/project-video-shoot",
+    body: "Documenting spaces, capturing design processes and telling the stories of the people behind them. Conceptualised, shot and edited by us.",
+    stats: [
+      { value: 2100, suffix: "+", label: "Shoots executed" },
+      { value: 3400, suffix: "+", label: "Videos produced" },
+      { value: 24, suffix: "+", label: "Cities covered" },
+    ],
+    tile: "graphite",
+  },
+  {
+    title: "Brand & Influencer Collaborations",
     href: "/services/influencer-marketing",
-    body: "Build trust and expand your reach through strategic public relations and authentic influencer collaborations.",
+    body: "Bringing together the right names in design. Connecting brands, architects, designers and creators through relevant industry partnerships.",
     stats: [
-      { value: 96, suffix: "M+", label: "Impressions" },
-      { value: 410, suffix: "+", label: "Creators" },
-      { value: 4.2, decimals: 1, suffix: "x", label: "ROI" },
-    ],
-    tile: "depth",
-  },
-  {
-    title: "Campaign Shoot",
-    href: "/services/campaign-shoot",
-    body: "Bring your campaigns to life with high-quality, creative shoots built for multi-channel success.",
-    stats: [
-      { value: 72, suffix: "+", label: "Shoots" },
-      { value: 3.6, decimals: 1, suffix: "x", label: "Higher CTR" },
-      { value: 1200, suffix: "+", label: "Creatives" },
+      { value: 310, suffix: "+", label: "Collaborations executed" },
+      { value: 410, suffix: "+", label: "Creators worked with" },
+      { value: 90, suffix: "+", label: "Brands partnered with" },
     ],
     tile: "ivory",
   },
   {
-    title: "Branding, Design & Packaging",
-    href: "/services/branding",
-    body: "Craft a memorable brand identity and packaging that differentiates in competitive markets.",
-    stats: [
-      { value: 180, suffix: "+", label: "Brands" },
-      { value: 1400, suffix: "+", label: "Designs" },
-      { value: 78, suffix: "%", label: "Recall" },
-    ],
-    tile: "graphite",
-  },
-  {
-    title: "Photography & Videography",
-    href: "/services/photography",
-    body: "Capture brand moments with professional visuals tailored for maximum engagement.",
-    stats: [
-      { value: 2100, suffix: "+", label: "Shoots" },
-      { value: 7, suffix: "x", label: "Engagement" },
-      { value: 9500, suffix: "+", label: "Edits" },
-    ],
-    tile: "depth",
-  },
-  {
-    title: "Website Development",
-    href: "/services/web-development",
-    body: "Design and develop seamless, user-friendly websites that convert visitors into loyal customers.",
-    stats: [
-      { value: 140, suffix: "+", label: "Websites" },
-      { value: 1.8, decimals: 1, suffix: "s", label: "Avg load" },
-      { value: 92, suffix: "%", label: "Retention" },
-    ],
-    tile: "stone",
-  },
-  {
-    title: "Event Marketing",
+    title: "Event & Performance Marketing",
     href: "/services/event-marketing",
-    body: "Plan and execute brand events that create real-world moments and lasting connections.",
+    body: "From industry exhibitions and collection launches to targeted digital campaigns, we turn visibility into measurable business opportunities.",
     stats: [
-      { value: 85, suffix: "+", label: "Events" },
-      { value: 3.4, decimals: 1, suffix: "x", label: "Engagement" },
-      { value: 30, suffix: "%", label: "Lower CPL" },
-    ],
-    tile: "graphite",
-  },
-  {
-    title: "Performance Marketing",
-    href: "/services/performance-marketing",
-    body: "Drive ROI-focused ad campaigns using data-driven strategies and real-time optimisation.",
-    stats: [
-      { value: 8.5, decimals: 1, suffix: "x", label: "ROAS" },
-      { value: 6, suffix: "L+", label: "Leads" },
+      { value: 85, suffix: "+", label: "Events covered" },
       { value: 40, suffix: "Cr+", label: "Ad spend managed" },
+      { value: 6, suffix: "L+", label: "Leads generated" },
     ],
-    tile: "ivory",
+    tile: "depth",
   },
 ];
 
 // How long each stat holds in the hover overlay before the next one counts in
 const STAT_HOLD = 2.2;
 
-const COPY_LINES = [
-  { text: "At Social Edge, we offer a comprehensive suite", lead: "At Social Edge,", justify: true },
-  { text: "of marketing solutions tailored to your unique", justify: true },
-  { text: "business goals, backed by data, creativity, and", justify: true },
-  { text: "proven strategies." },
-];
+const COPY_TEXT =
+  "From shaping an architect's personal brand to building the digital presence of design studios and industry-leading brands, we bring strategy, content, design, production and marketing together under one roof.";
 
 const formatStat = (value, decimals = 0) =>
   value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
@@ -358,10 +333,10 @@ export default function WhatWeDo() {
 
           <h2 className="wwd-heading mt-8 font-display text-[11vw] uppercase leading-none tracking-tight text-white sm:text-[clamp(3.5rem,5.6vw,6.75rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="wwd-line-inner block">Top-notch</span>
+              <span className="wwd-line-inner block">Built to give</span>
             </span>
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="wwd-line-inner block text-edge-stone-60">Services</span>
+              <span className="wwd-line-inner block text-edge-stone-60">You the edge.</span>
             </span>
           </h2>
         </div>
@@ -372,28 +347,14 @@ export default function WhatWeDo() {
             <span className="wwd-divider absolute bottom-0 left-0 top-0 w-px origin-top bg-graphite/80" />
 
             <p className="wwd-copy font-display text-[clamp(1.15rem,1.4vw,1.7rem)] leading-[1.4] text-white">
-              {COPY_LINES.map((line) => (
-                <span
-                  key={line.text}
-                  className={cn("lg:block", line.justify && "lg:[text-align-last:justify]")}
-                >
-                  {line.lead ? (
-                    <>
-                      <span className="text-edge-stone-60">{line.lead}</span>
-                      {line.text.slice(line.lead.length)}
-                    </>
-                  ) : (
-                    line.text
-                  )}{" "}
-                </span>
-              ))}
+              {COPY_TEXT}
             </p>
 
             <Link
               href="/services"
               className="wwd-cta group relative mt-12 inline-flex w-fit items-center gap-4 pb-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-white lg:mt-auto"
             >
-              Explore all services
+              Explore our expertise
               <ArrowRight
                 size={15}
                 strokeWidth={1.75}
@@ -407,7 +368,7 @@ export default function WhatWeDo() {
       </div>
 
       {/* 1px gaps over a graphite backing draw the dividers; phones get a swipeable row instead */}
-      <div className="no-scrollbar -mx-6 mt-11 flex snap-x snap-mandatory scroll-px-6 overflow-x-auto sm:mx-auto sm:grid sm:max-w-372 sm:gap-px sm:overflow-visible sm:bg-graphite/40 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="no-scrollbar -mx-6 mt-11 flex snap-x snap-mandatory scroll-px-6 overflow-x-auto sm:mx-auto sm:grid sm:max-w-372 sm:gap-px sm:overflow-visible sm:bg-graphite/40 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((service, i) => (
           <ServiceCard key={service.href} service={service} index={i} />
         ))}

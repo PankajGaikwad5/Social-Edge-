@@ -9,12 +9,22 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 const VALUES = [
-  { title: "Creativity", body: "We challenge conventions with bold ideas that make brands stand out." },
-  { title: "Collaboration", body: "We work hand-in-hand with clients, aligned to their goals." },
-  { title: "Strategic excellence", body: "Every solution is rooted in data and thoughtful planning, built for long-term impact." },
-  { title: "Transparency", body: "Open processes, clear pricing, visible reporting. No smoke and mirrors." },
-  { title: "Client-centricity", body: "Clients are at the heart of everything we do." },
-  { title: "Honest communication", body: "We tell you what works, what doesn't, and what we'd do differently." },
+  {
+    title: "Keep your point of view",
+    body: "We take our cues from your design decisions and the details you care about, so the content feels like it came from your studio.",
+  },
+  {
+    title: "Make reviews easy",
+    body: "We share a clear brief and flag decisions early, so you know what needs your input and when.",
+  },
+  {
+    title: "Check the details",
+    body: "We review the copy, visuals and edits before anything goes live, with your studio's language and visual identity in mind.",
+  },
+  {
+    title: "Say what we'd change",
+    body: "We share what resonated, where the content fell short and what we'd adjust in the next round.",
+  },
 ];
 
 // Hover runs on one even ease-in-out curve: no burst at the start, a soft landing, and a slightly
@@ -69,7 +79,7 @@ export default function AboutValues() {
       <div className="mx-auto max-w-372">
         <h2 className="values-heading font-display text-[clamp(2.4rem,2.75vw,3.4rem)] leading-tight text-white">
           <span className="block overflow-hidden pb-[0.1em]">
-            <span className="values-line-inner block">What we stand for</span>
+            <span className="values-line-inner block">How we work with you</span>
           </span>
         </h2>
 

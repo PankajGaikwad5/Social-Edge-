@@ -2,12 +2,81 @@
 
 Read this together with `AGENTS.md` and `BRAND_GUIDELINES.md` before touching anything. It covers what exists, how it is built, the rules the owner enforces, and the traps already hit.
 
-## 0. Where we left off (2026-10-27)
+## 0. Where we left off (2026-12-07)
 
-- Built the **Services mega menu** (desktop panel + phone drill-down), **every service page in the menu**, and **`/contact`** (form → opens a pre-filled email in the visitor's mail app). Navbar "Career" was replaced by "Contact".
-- Fixed: footer **Say Hello sometimes rendered empty** after client-side navigation (stale ScrollTrigger positions). `SmoothScroll.js` now refreshes ScrollTrigger on every route change and page-height change.
-- Nothing has been committed yet (owner commits when they ask).
-- Likely next asks: per-service copy for the shared sections (they all reuse the Social Media Management copy), real hero copy where we invented it (Event Shoot, Project Shoot, Interviews & Testimonials), `/services` index, `/blog`, `/locations`, `/career`, case-study pages.
+Home page copy + typography pass, driven by owner-supplied reference screenshots of the Sage Media
+site and a written copy deck. Everything below is uncommitted (owner commits when they ask).
+
+**Fonts: swapped site-wide, then swapped back.** The roles ended where they started — `font-display`
+(headings) = **Glacial Indifference**, body/`font-sans` = **Poppins** — with two deliberate
+exceptions pinned by class:
+
+- The **hero typewriter keyword** carries `font-sans` so it stays Poppins against its Glacial headline.
+- The **services marquee strip** carries `font-sans`; the owner reads it as UI, not a title.
+
+Change the roles by editing the two token lines in `globals.css`, never component classes. Things
+learned while the swap was live, which still matter if anyone tries it again:
+
+- Glacial ships **only 400 and 700** (`src/app/fonts/`), so body text at `font-medium` (500, ~79
+  places) snaps to 400 and `font-semibold` (600, ~80 places) snaps to **700** — everything looks
+  overweight. Poppins has 300-700 and is the reason body copy sits on it.
+- **Poppins sets wider than Glacial**, so hand-tuned line breaks and `whitespace-nowrap` measured
+  against one font overflow under the other.
+
+**Hero** (`Hero.js`): new badge, headline "Good design deserves to be", typewriter words
+`Seen. / Discovered. / Recognised. / Discussed. / Remembered.`, new trust line. Desktop type was
+re-scaled to the reference (headline `3.46vw`→`2.95vw`, keyword `10vw`→`8.4vw`); keyword weight
+settled at `font-medium` after 700 and 600 both read too heavy. Headline line 1 keeps
+`whitespace-nowrap` (added when Poppins made it wrap; harmless now it is back on Glacial).
+
+**Showreel** (`ShowreelFilm.js`): new eyebrow/title/CTA, a `wall-fade-bottom` scrim at `h-[42%]`,
+and `text-shadow` on the eyebrow and heading (the overlay deliberately has no shade of its own, so
+copy sat on raw video).
+
+**Marquee** (`SERVICES` in `Navbar.js`): renamed per the owner's table and grown to 9 items.
+Note: it renders plain `<span>`s, so the `href` values are **only React keys** — six of them no
+longer describe their label. Remap before ever making them links.
+
+**WhyChooseUs / WhatWeDo**: new eyebrow, headlines, pillar cards, badge ring text and body copy.
+
+**WhatWeDo tiles went 8 → 6** — the owner's final service categories (Social Media Management,
+Personal Branding, Creative Direction & Design, Content & Film Production, Brand & Influencer
+Collaborations, Event & Performance Marketing). The grid moved `lg:grid-cols-4` → `lg:grid-cols-3`
+so six tiles make two clean rows; four columns would leave two dead cells. Stat **labels** are the
+owner's, the **figures are invented placeholders** awaiting real numbers.
+
+**CaseStudies**: new heading ("The work." / "The impact." in stone), CTA, agency stats, and the six
+real clients with their AID categories. **A hover result line is new behaviour** — a paused GSAP
+timeline per card (`sine.inOut`, 0.6s, `play()` in, `timeScale(1.6).reverse()` out), the pattern
+the owner approved. Stat labels lost `whitespace-nowrap`; the new ones are far longer.
+
+**SayHello**: new headline, paragraph, primary CTA ("Let's connect"), and the
+"replies within 1 business day" line was deleted on the owner's instruction. **The email changed to
+`hello@digitalsocialedge.com`** in `lib/contact.js` — one constant, so Say Hello, the Footer and the
+contact form all follow.
+
+**Partners → "Our industry associations"**: five certification badges replaced by four association
+slots. Only **Design Milestone** is confirmed; 02-04 are literal placeholders. All four show the same
+lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2` for four items.
+
+### Still open
+
+1. **A ~7px strip of the media wall shows past the right edge of the expanded hero film.** Not
+   solved. `COVER_BLEED` (`Hero.js`) makes the film overshoot the stage and is at 32 — a 16px-a-side
+   overshoot that *should* make a gap impossible, yet the owner still reports it. That means the
+   diagnosis is wrong and it is probably not the film at all. Get these numbers before touching the
+   animation again: `document.querySelector('[data-hero-stage]').getBoundingClientRect()` vs
+   `window.innerWidth` vs `document.documentElement.scrollWidth`. If the stage stops short of the
+   window, the cause is elsewhere on the page and no change inside `FilmTile` will fix it.
+2. `WhatWeDo` lost its stone `lead` highlight (the old copy opened "At Social Edge,"; the new copy
+   has no brand phrase). Ask the owner which words to pick out if they want it back.
+3. The left column of `WhyChooseUs` ends well above the right one, leaving a void under the badge.
+   Flagged, not changed — it needs a layout decision.
+4. **Case study imagery is wrong.** The owner asked for their own portfolio; those files were never
+   supplied, so the six cards reuse the old stock Unsplash photos — a jewellery shot now sits under
+   an architecture practice. Replace every `src` in `CASES`.
+5. **"XX+" is live text.** Four case study cards reveal "XX+ verified …" on hover because the owner
+   has not compiled those figures yet. Same for the WhatWeDo stat values.
 
 ## 1. Stack
 
@@ -16,7 +85,10 @@ Read this together with `AGENTS.md` and `BRAND_GUIDELINES.md` before touching an
 - Animation: GSAP 3.15 (`ScrollTrigger`, `SplitText`, `MorphSVGPlugin` all bundled) via `@gsap/react` `useGSAP`; framer-motion for simple enter/exit fades.
 - Smooth scroll: Lenis (`lenis/react`), synced to ScrollTrigger in `src/components/SmoothScroll.js`.
 - Icons: `lucide-react` only, outline, `strokeWidth` 1.5–2. lucide 1.x has no brand logos; social icons are hand-drawn outline SVGs in `Footer.js`.
-- Fonts: Glacial Indifference (`font-display`, headings) and Poppins (`font-sans`, body), set in `src/app/layout.js`.
+- Fonts: loaded in `src/app/layout.js`, **roles assigned in `globals.css`**. Glacial Indifference =
+  `font-display` (headings, only 400/700 available), Poppins = body/`font-sans` (300-700). Swap the
+  two token lines to change this everywhere; never edit component classes for it. Two elements opt
+  out with an explicit `font-sans`: the hero keyword and the services marquee.
 
 ## 2. Owner preferences (enforced, read carefully)
 
@@ -28,8 +100,16 @@ Read this together with `AGENTS.md` and `BRAND_GUIDELINES.md` before touching an
    - Scroll reveals on long grids (e.g. 35 brand cards) glitched (late, black flashes): the owner asked for **no scroll animation** there. Keep reveals for headings/small groups only.
    - Accordions: animate `grid-template-rows` 0fr→1fr with `cubic-bezier(0.45,0,0.2,1)`.
    - When asked to make something smoother, adjust timing/curves. **Never remove the effect itself** (unless they ask).
-5. **Never open or use Chrome** (no Playwright screenshots). Verify with lint, build and `curl` status codes, and say what wasn't seen.
-6. **Communication:** short updates, be honest about what was and was not verified.
+5. **Never open or use Chrome** (no Playwright screenshots). Verify with lint and `curl` status codes, and say what wasn't seen.
+   **Do not run `next build` to check a copy change** — the owner called it out as a waste of their
+   machine. Lint the touched file at most; ask before a full build.
+6. **Typography is fixed — do not reassign it.** Headings and titles are **Glacial Indifference**
+   (`font-display`); body copy, UI and anything that reads as interface is **Poppins** (the default /
+   `font-sans`). Two elements deliberately opt out with an explicit `font-sans` and must stay Poppins:
+   the **hero typewriter keyword** and the **services marquee strip**. The owner tried the reverse
+   arrangement and rejected it. If a new section needs a font, pick by role — is it a title or is it
+   interface — and never edit `globals.css` font tokens to solve a one-component problem.
+7. **Communication:** short updates, be honest about what was and was not verified.
 
 ## 3. Pages and sections
 
@@ -91,6 +171,23 @@ Notes on the trickier ones:
 - Run `next build` from the project root; a shell sitting inside `.next/` makes the build fail with `EBUSY`.
 - `react-hooks/refs` lint flags `contextSafe(() => ref.current...)` at render: use plain handlers (`() => tl.current?.play()`).
 - Next `<img>` lint warnings are expected; not errors.
+- **The `next dev` watcher goes stale and silently serves old CSS.** It compiled some edits to
+  `globals.css` and then ignored every later one, so a font swap "did nothing" for several rounds.
+  Verify a change actually reached the browser by curling the compiled CSS chunk linked from the
+  page HTML before concluding your edit was wrong. Restart dev (and delete `.next` if needed).
+- **Near-black gradients band.** `#090909` → transparent crosses only a few 8-bit steps and shows as
+  horizontal stripes on panels that do not dither. The hero falloffs are dithered with `--grain`
+  (`globals.css`). **The grain must be masked by the same gradient it sits on** — an unmasked noise
+  layer covers its element evenly and turns the overlay's own edge into a visible hard line.
+- **Opening the dev server from another PC by LAN IP serves HTML with no JS.** Next blocks dev-only
+  assets cross-origin; `allowedDevOrigins` in `next.config.mjs` now lists the private ranges. The
+  symptom is a black hero with the "SCROLL" cue visible and nothing else — because framer-motion
+  entrance animations ship as `opacity:0` in SSR HTML and only the scroll-bound cue renders at 1.
+- **Do not hand-set line breaks for body copy.** `WhyChooseUs` and `WhatWeDo` used arrays of fixed
+  lines with `text-align-last: justify`. They are brittle (correct at one viewport, wrapping at the
+  next), they broke outright when the font changed, and shortening the lines made justification
+  stretch the word spacing into a mess. Both now use flowing paragraphs with a ragged right edge,
+  which is what the reference actually shows. Do not reintroduce the pattern.
 
 ## 7. Verifying work
 
@@ -106,6 +203,12 @@ Notes on the trickier ones:
 - Draft copy: all FAQ answers, Social Media Management FAQ questions 01–03/10/11, hero copy for Event Shoot / Project Shoot / Interviews & Testimonials, Draft Typer lines 2–3, all hero-panel labels and figures.
 - Blog posts (`lib/blogPosts.js`): 19 placeholder posts. Titles/excerpts of 12 follow the Sage Media reference (excerpts completed where cut off), 4 are invented drafts, 3 are the existing service-guide articles.
 - Website Development grid shows 10 sites while the eyebrow says 15 (only 10 were visible in the reference).
+- Partner/association slots 02-04 and their logo files; `public/logos` is still empty.
+- Case study `src` images (see "Still open"), the `XX+` hover figures, and every WhatWeDo stat value.
+- **Home page copy is now the owner's own, not Sage placeholder** (hero, showreel overlay, marquee,
+  WhyChooseUs, WhatWeDo). It positions the agency around the **architecture, interiors and design
+  (AID)** industry — "Trusted by 100+ brands across the architecture, interiors and design
+  industry". Other pages still carry the old growth-agency placeholder copy and now contradict it.
 
 ## 9. Not built yet (links point here)
 

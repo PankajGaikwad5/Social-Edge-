@@ -16,6 +16,10 @@
   --status-positive: #18b86a;
   --status-negative: #f04444;
   --status-warning: #d89a38;
+
+  /* Dither for the near-black fades. #090909 fading to transparent crosses only a handful of
+     8-bit steps, which many monitors show as horizontal bands; a faint grey grain breaks them up. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
 /*
@@ -118,8 +122,10 @@ body {
 .logo-adaptive { filter: var(--logo-filter); }
 
 /* Soft top/bottom falloff for the hero media wall; follows the canvas colour, so it turns ivory in light theme */
-.wall-fade-top { background: linear-gradient(to bottom, color-mix(in srgb, var(--edge-black) 65%, transparent), transparent); }
-.wall-fade-bottom { background: linear-gradient(to top, color-mix(in srgb, var(--edge-black) 80%, transparent), transparent); }
+.wall-fade-top { background-image: linear-gradient(to bottom, color-mix(in srgb, var(--edge-black) 65%, transparent), transparent); }
+.wall-fade-top::after { -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+.wall-fade-bottom { background-image: linear-gradient(to top, color-mix(in srgb, var(--edge-black) 80%, transparent), transparent); }
+.wall-fade-bottom::after { -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent); }
 
 @keyframes scroll-cue {
   0% { transform: scaleY(0); transform-origin: top; }
@@ -148,8 +154,20 @@ body {
 
 /* Mobile hero: wall settles into the canvas under the copy */
 .hero-fade-mobile {
-  background: linear-gradient(to top, var(--edge-black) 32%, color-mix(in srgb, var(--edge-black) 78%, transparent) 58%, transparent);
+  background-image: linear-gradient(to top, var(--edge-black) 32%, color-mix(in srgb, var(--edge-black) 78%, transparent) 58%, transparent);
 }
+
+
+.wall-fade-top::after,
+.wall-fade-bottom::after,
+.hero-fade-mobile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+}
+.hero-fade-mobile::after { -webkit-mask-image: linear-gradient(to top, #000 32%, rgb(0 0 0 / 0.78) 58%, transparent); mask-image: linear-gradient(to top, #000 32%, rgb(0 0 0 / 0.78) 58%, transparent); }
 
 /* Mobile hero wall: each column loops its doubled track */
 @keyframes drift-column { to { transform: translate3d(0, -50%, 0); } }

@@ -14,11 +14,11 @@ gsap.registerPlugin(ScrollTrigger);
 // Sample figures and copy: replace with the real ones before launch
 const GLANCE = [
   { value: 2019, label: "Founded in Mumbai", plain: true },
-  { value: 50, suffix: "+", label: "People across Mumbai, Pune and Dubai" },
+  { value: 50, suffix: "+", label: "People across Mumbai and Dubai" },
   { value: 1000, suffix: "+", label: "Brands served" },
   { value: 95, suffix: "%", label: "Client retention" },
   { value: 7, suffix: "x", label: "Average ROAS across 100+ performance accounts" },
-  { value: 3, label: "Offices: Mumbai (HQ), Pune, Dubai" },
+  { value: 2, label: "Offices: Mumbai (HQ), Dubai" },
 ];
 
 const CHAPTERS = [
