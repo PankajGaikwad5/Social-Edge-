@@ -47,13 +47,16 @@ function Row({ hidden }) {
 }
 
 const LINES = [
-  { text: "The brains", accent: false },
+  { text: "The people", accent: false },
   { text: "behind", accent: false },
-  { text: "the magic", accent: true },
+  { text: "the work", accent: true },
 ];
 
+const BODY =
+  "Our social media managers turn what matters to a studio into a content plan. Our graphic designers give that plan a consistent visual language, and our video editors and creators bring projects to life on screen.";
+
 // Careers reuses this with its own heading split and button
-export default function AboutTeam({ lines = LINES, cta = { label: "Join our team", href: "/career" } }) {
+export default function AboutTeam({ lines = LINES, body = BODY, cta = { label: "Join our team", href: "/career" } }) {
   const sectionRef = useRef(null);
 
   useGSAP(
@@ -115,10 +118,7 @@ export default function AboutTeam({ lines = LINES, cta = { label: "Join our team
           </h2>
 
           <div className="flex flex-col items-start lg:pt-3">
-            <p className="team-copy max-w-[33rem] text-[17px] leading-[1.6] text-white">
-              We work hard to bring together the best people in their field: strategists, designers, editors,
-              filmmakers and media buyers who care about the work as much as you do.
-            </p>
+            <p className="team-copy max-w-[33rem] text-[17px] leading-[1.6] text-white">{body}</p>
 
             <Magnetic className="team-cta mt-10 lg:mt-auto">
               <Link

@@ -11,19 +11,27 @@ gsap.registerPlugin(ScrollTrigger);
 const VALUES = [
   {
     title: "Keep your point of view",
-    body: "We take our cues from your design decisions and the details you care about, so the content feels like it came from your studio.",
+    body: "We build the story around your design decisions, so the content sounds like it came from your studio.",
   },
   {
     title: "Make reviews easy",
-    body: "We share a clear brief and flag decisions early, so you know what needs your input and when.",
+    body: "We share clear briefs and flag decisions early, so you know where we need your input.",
+  },
+  {
+    title: "Choose the right format",
+    body: "We decide what's best shown in a walkthrough, explained in a carousel or shared in your own words.",
+  },
+  {
+    title: "Keep timelines clear",
+    body: "We plan around shoots, launches and approvals, and flag changes early so you know what to expect.",
   },
   {
     title: "Check the details",
-    body: "We review the copy, visuals and edits before anything goes live, with your studio's language and visual identity in mind.",
+    body: "Before anything goes live, we review the copy, visuals and edits against your studio's voice and visual identity.",
   },
   {
-    title: "Say what we'd change",
-    body: "We share what resonated, where the content fell short and what we'd adjust in the next round.",
+    title: "Clear reporting",
+    body: "We share how your content performs, with a clear view of reach, engagement and audience growth over time.",
   },
 ];
 

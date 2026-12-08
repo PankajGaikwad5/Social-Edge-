@@ -55,6 +55,22 @@ the owner approved. Stat labels lost `whitespace-nowrap`; the new ones are far l
 `hello@digitalsocialedge.com`** in `lib/contact.js` — one constant, so Say Hello, the Footer and the
 contact form all follow.
 
+**Locations**: Pune is gone everywhere — the About metadata, `AboutHero`, two `AboutMore` stats,
+`AboutStats` and the `OFFICES` list — and the counts that depended on it were corrected (3 → 2
+offices/locations, "Three offices" → "Two offices"). Mumbai and Dubai remain, still 2 timezones.
+The navbar's **Locations** item no longer points at the unbuilt `/locations`; it is `#offices` and
+Lenis-scrolls to the offices block in the footer's Say Hello, wired in both the desktop nav and the
+mobile menu via `useOfficesJump()` in `Navbar.js`. Note `lib/brandServiceContent.js` still has six
+links to `/locations#jaipur|mumbai|dubai` that 404, and Jaipur contradicts the two-office story.
+
+**About page** (owner-supplied copy deck, content only):
+- `AboutHero`: headline "Social media for / the design industry.", new paragraph, eyebrow and CTA
+  retained. **A client credit over the film is new** — stone credit, metric and descriptor bottom
+  right over a `wall-fade-bottom` falloff, clearing the unmute button at bottom left.
+- `AboutValues`: heading → "How we work with you", six cards → the owner's four. **Design left
+  untouched on instruction**: the 01-04 labels, the oversized background numerals and their hover,
+  the per-card tones and the `lg:grid-cols-3` grid all stay, so the fourth card sits alone on row 2.
+
 **Partners → "Our industry associations"**: five certification badges replaced by four association
 slots. Only **Design Milestone** is confirmed; 02-04 are literal placeholders. All four show the same
 lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2` for four items.
@@ -77,6 +93,24 @@ lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2
    an architecture practice. Replace every `src` in `CASES`.
 5. **"XX+" is live text.** Four case study cards reveal "XX+ verified …" on hover because the owner
    has not compiled those figures yet. Same for the WhatWeDo stat values.
+6. **`AboutHero` credits Karan Desai over the Sage Media film.** The panel now names a real client
+   while playing someone else's footage. Swap `FILM_SRC` as soon as the real clip arrives.
+7. **`AboutValues` has four cards in a three-column grid**, leaving one alone on the second row.
+   The owner knows and chose to leave it; do not "fix" it without being asked.
+8. The rest of the About page (`AboutStats`, `AboutValues` aside, `AboutVision`, `AboutTeam`,
+   `AboutFaq`, `AboutMore`) still carries Sage-derived copy and placeholder figures (50+ people,
+   2 offices), which now reads oddly against a hero that claims design-industry specialism.
+
+### How the owner works (learned the hard way this session)
+
+- **"Only content" means only content.** A copy table may still ask for things that are design
+  changes — removing numerals, dropping cards, regrouping a grid. Apply the copy, leave the design,
+  and say what you skipped. An `AboutValues` edit that removed the numerals and went 2x2 had to be
+  reverted in full.
+- Reference screenshots are for **measuring**, not for inferring intent. Measure at a matching
+  viewport width before changing a size or a gap.
+- When the owner says something looks wrong, get the specific gap or element named before changing
+  anything. Three separate guesses at "weird spacing" in one section were all wrong.
 
 ## 1. Stack
 

@@ -72,8 +72,8 @@ export default function AboutVision() {
         </div>
 
         <p className="vision-statement mt-14 font-display text-[9vw] leading-[1.08] tracking-[-0.015em] sm:text-[clamp(3rem,5vw,6rem)] lg:mt-16">
-          To be the most trusted and innovative marketing partner, redefining the client-agency relationship with
-          integrity and results.
+          We want architects, interior designers and design brands to be known for their point of view and found
+          by people who value it.
         </p>
 
         <div className="mt-12 flex justify-end lg:mt-14">

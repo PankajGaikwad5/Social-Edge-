@@ -32,7 +32,7 @@ const FAQS = [
   },
 ];
 
-export default function AboutFaq() {
+export default function AboutFaq({ faqs = FAQS }) {
   const sectionRef = useRef(null);
   const [open, setOpen] = useState(null);
 
@@ -76,7 +76,7 @@ export default function AboutFaq() {
         </h2>
 
         <ul className="faq-list border-t border-graphite/60">
-          {FAQS.map((item, i) => {
+          {faqs.map((item, i) => {
             const isOpen = open === i;
             const id = `faq-${i}`;
             return (

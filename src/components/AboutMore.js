@@ -24,31 +24,40 @@ const GLANCE = [
 const CHAPTERS = [
   {
     id: "redefining-trust",
-    title: "Redefining Trust in Marketing",
+    title: "From brief to publish",
     intro:
-      "In a world where trust in marketing agencies has often been eroded by deception and miscommunication, Social Edge stands apart. We build relationships rooted in transparency, honest communication, and results-driven partnerships.",
+      "When a studio shares a project with us, we start by finding the story in it. That might be how a floor plan came together, why a material was chosen or what a detail reveals about the way the studio works.",
     columns: "lg:grid-cols-3",
     cards: [
-      { title: "Transparency", body: ["Open processes, clear pricing, and visible reporting: no smoke and mirrors."] },
-      { title: "Honest Communication", body: ["We tell you what works, what doesn't, and what we'd do differently: always."] },
-      { title: "Results-Driven Partnerships", body: ["Every campaign is measured against business outcomes that matter to you."] },
+      {
+        title: "Find the story",
+        body: ["We agree on what the content needs to do, then choose which parts of the project to share and where to share them."],
+      },
+      {
+        title: "Make and review",
+        body: ["We develop the copy and visuals, build the carousel or edit the reel, and share it with you for review before it goes live."],
+      },
+      {
+        title: "Publish and learn",
+        body: ["We publish the content and review how it performed. What people respond to helps shape the next series of posts."],
+      },
     ],
   },
   {
     id: "story-mission",
-    title: "Our Story and Our Mission",
+    title: "What we help studios do",
     columns: "lg:grid-cols-2",
     cards: [
       {
-        title: "Our Vision",
+        title: "Show the thinking behind a project",
         body: [
-          "To be the most trusted and innovative digital marketing partner, empowering businesses through transparency, creativity, and strategic excellence, redefining the client-agency relationship with integrity and results-driven success.",
+          "We use carousels and short films to show how a project came together, from the brief and layout to the material choices that give it character.",
         ],
       },
       {
-        title: "Our Mission",
+        title: "Make the studio's expertise visible",
         body: [
-          "At Social Edge, we are dedicated to rebuilding trust in the marketing industry through transparent communication, expert-driven strategies, and culturally relevant creative solutions. We aim to deliver exceptional results that build brands and foster long-lasting, collaborative partnerships focused on mutual success.",
+          "On LinkedIn, we help founders share what they've learned through practice, from building a team to making design decisions, and connect with peers and potential collaborators.",
         ],
       },
     ],

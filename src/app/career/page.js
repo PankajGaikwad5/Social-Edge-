@@ -25,6 +25,7 @@ export default function CareerPage() {
           { text: "The brains behind", accent: false },
           { text: "the magic", accent: true },
         ]}
+        body="We work hard to bring together the best people in their field: strategists, designers, editors, filmmakers and media buyers who care about the work as much as you do."
         cta={{ label: "Apply full-time", href: "/career/full-time" }}
       />
     </main>
