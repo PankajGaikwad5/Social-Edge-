@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const EASE_OUT = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
-export default function ServiceHero({ href, title, lines, tags, blurb }) {
+export default function ServiceHero({ href, title, lines, tags, blurb, eyebrow, cta = "Start a project" }) {
   const sectionRef = useRef(null);
   const { number, colors } = serviceTheme(href);
   const [base, light, deep] = colors;
@@ -67,7 +67,7 @@ export default function ServiceHero({ href, title, lines, tags, blurb }) {
           <div className="svc-meta flex items-center gap-4.5">
             <span className="font-display text-[2.75rem] leading-none">{number}</span>
             <span aria-hidden className="h-px w-10 bg-white/80" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] sm:text-[11px]">Services · {title}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] sm:text-[11px]">{eyebrow ?? `Services · ${title}`}</span>
           </div>
 
           <ul className="mt-6 flex flex-wrap gap-2">
@@ -101,7 +101,7 @@ export default function ServiceHero({ href, title, lines, tags, blurb }) {
                     EASE_OUT
                   )}
                 >
-                  <span className="font-display text-[1.25rem] leading-none">Start a project</span>
+                  <span className="font-display text-[1.25rem] leading-none">{cta}</span>
                   <span
                     data-magnetic-inner
                     style={{ backgroundColor: deep }}

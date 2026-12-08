@@ -35,7 +35,7 @@ export default function CreativeMood() {
         gsap
           .timeline({ repeat: -1, defaults: { ease: "power2.out" } })
           .add(() => {
-            label.textContent = `Mood ${String(mood + 1).padStart(2, "0")} · ${MOODS[mood]}`;
+            label.textContent = `Creative direction · ${String(mood + 1).padStart(2, "0")}`;
             // Each mood reshuffles which swatch sits where
             tiles.forEach((tile, i) => (tile.style.filter = `hue-rotate(0deg) brightness(${1 - ((i + mood) % 3) * 0.12})`));
             mood = (mood + 1) % MOODS.length;
@@ -68,8 +68,8 @@ export default function CreativeMood() {
       <span className="pointer-events-none absolute -bottom-24 left-[10%] size-96 rounded-full bg-white/5 blur-3xl" />
 
       <div className="relative flex items-center justify-between gap-4">
-        <span className="mood-label text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Mood 02 · Desert Brass</span>
-        <span className="text-[10px] text-white/50">Treatment → shoot day</span>
+        <span className="mood-label text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Creative direction · 01</span>
+        <span className="text-[10px] text-white/50">From concept to content</span>
       </div>
 
       <div className="relative mt-4 grid aspect-[1.6] grid-cols-12 grid-rows-8 gap-2.5">
@@ -93,7 +93,7 @@ export default function CreativeMood() {
         </span>
       </div>
       <span className={cn("mood-pulled absolute bottom-[19%] right-[16%] text-[10px] font-bold uppercase tracking-[0.22em] text-white/50")}>
-        Palette pulled
+        Material · Form · Detail
       </span>
     </div>
   );

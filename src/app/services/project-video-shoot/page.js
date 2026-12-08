@@ -14,13 +14,14 @@ export const metadata = {
 export default function ProjectVideoShootPage() {
   return (
     <main className="flex-1">
-      {/* Placeholder tags and blurb until the reference copy is supplied */}
       <ServiceHero
         href={HREF}
         title="Project Video Shoot"
+        eyebrow="Services"
         lines={["Project Video", "Shoot"]}
-        tags={["Concept to edit", "Brand films", "Launch-ready"]}
-        blurb="Shoots built around your project: concept, crew and edit in one pass."
+        tags={["Project walkthroughs", "Designer interviews", "Social reels"]}
+        blurb="We film architecture and interiors projects, from how the rooms connect to the details that give each space its character. We shape the story with you, then film and edit it for the way you want to share it."
+        cta="Plan a project shoot"
       />
       <SelectedWork href={HREF} title="Selected work" items={SELECTED_FILMS} />
       <ServiceCases title="Proof, in three" cases={PROOF_CASES} />

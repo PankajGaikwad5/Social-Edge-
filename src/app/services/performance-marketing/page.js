@@ -19,14 +19,15 @@ export default function PerformanceMarketingPage() {
     <main className="flex-1">
       <ServiceSplitHero
         crumb="Performance Marketing"
-        eyebrow="Performance marketing in India"
+        eyebrow="For design brands & studios"
         lines={["Performance", "Marketing"]}
-        body="ROI-focused campaigns, optimised in real time."
+        body="Launching a collection or looking to bring in more project enquiries? We plan targeted ads and creator collaborations around what you want people to discover or do next."
+        cta="Discuss a campaign"
         visual={<RoasChart />}
       />
       <AboutStats stats={STATS} />
       <ServiceIncluded title="What's included" items={INCLUDED} />
-      <ServiceProcess eyebrow="How we work" lines={["Four steps,", "no surprises."]} steps={PROCESS} />
+      <ServiceProcess eyebrow="How we work" lines={["From the first brief", "to the next post."]} steps={PROCESS} />
       <AboutFaq />
       <ExploreMore links={EXPLORE} />
       <ServiceGuide {...GUIDE} />

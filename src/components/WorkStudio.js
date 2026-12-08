@@ -19,7 +19,7 @@ const EASE_OUT = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 // Supplied reel for now; swap for the Social Edge studio reel before launch
 const REEL_SRC = "https://sagemedia.in/wp-content/uploads/sage-media/2026/09/Untitled-design-1.mp4";
 
-const WORDS = ["Unskippable.", "Unforgettable.", "Unmissable.", "Unstoppable."];
+const WORDS = ["Spaces.", "Furniture.", "Collections."];
 const WORD_HOLD = 2800;
 
 // The last word swaps letter by letter, with the tail of the word fading into stone
@@ -57,7 +57,7 @@ function CyclingWord() {
   );
 }
 
-const DISCIPLINES = ["Packaging", "Performance", "PR", "Websites", "Socials", "Campaigns", "Films", "Launches"];
+const DISCIPLINES = ["Design for social", "Websites", "Social media & strategy", "Paid campaigns & collaborations", "Video production"];
 
 function MarqueeRow({ hidden }) {
   return (
@@ -220,19 +220,19 @@ export default function WorkStudio() {
             <span className="relative flex size-3 items-center justify-center rounded-full border border-edge-stone/40">
               <span className="size-1.5 animate-pulse rounded-full bg-edge-stone" />
             </span>
-            Live from the studio
+            Campaign shoots
           </p>
 
           <h2 className="mt-7 font-display text-[11.5vw] uppercase leading-[1.02] tracking-[-0.01em] text-white sm:text-[clamp(3.25rem,5vw,6rem)]">
-            <span className="studio-line block">We make brands</span>
+            <span className="studio-line block">We film</span>
             <span className="studio-line block">
               <CyclingWord />
             </span>
           </h2>
 
           <p className="studio-copy mt-7 max-w-[34rem] text-[clamp(1.05rem,1.15vw,1.35rem)] leading-[1.55] text-white/85">
-            1.3 billion views and counting, across 1800+ shoots for 1000+ brands. Watch the reel, scroll the feed, then
-            bring us the problem nobody else could crack.
+            A walkthrough of a finished space. A closer look at how a piece of furniture is made. A first look at a
+            new collection. We turn these into films and short edits for social.
           </p>
 
           <div className="studio-actions mt-9 flex flex-wrap items-center gap-6">
@@ -244,7 +244,7 @@ export default function WorkStudio() {
                   EASE_OUT
                 )}
               >
-                <span className="font-display text-[1.15rem] uppercase leading-none">Bring us your problem</span>
+                <span className="font-display text-[1.15rem] uppercase leading-none">Plan a shoot</span>
                 <span
                   data-magnetic-inner
                   className="relative flex size-10 items-center justify-center overflow-hidden rounded-full bg-edge-stone text-white"
@@ -261,7 +261,7 @@ export default function WorkStudio() {
               rel="noopener noreferrer"
               className="group relative inline-flex items-center gap-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white"
             >
-              Follow the feed
+              Watch the showreel
               <ArrowUpRight size={13} strokeWidth={1.75} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-white/80 transition-transform duration-500 group-hover:origin-right group-hover:scale-x-0" />
               <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-edge-stone transition-transform delay-150 duration-500 group-hover:scale-x-100" />

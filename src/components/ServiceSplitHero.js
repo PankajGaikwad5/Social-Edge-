@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const EASE_OUT = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
 // Copy on the left, a visual (e.g. <LiveFeed />) on the right; crumb adds a Home / crumb breadcrumb above
-export default function ServiceSplitHero({ crumb, eyebrow, lines, body, visual }) {
+export default function ServiceSplitHero({ crumb, eyebrow, lines, body, visual, cta = "Start a project" }) {
   const sectionRef = useRef(null);
 
   useGSAP(
@@ -78,7 +78,7 @@ export default function ServiceSplitHero({ crumb, eyebrow, lines, body, visual }
                 EASE_OUT
               )}
             >
-              <span className="font-display text-[1.3rem] leading-none">Start a project</span>
+              <span className="font-display text-[1.3rem] leading-none">{cta}</span>
               <span
                 data-magnetic-inner
                 className="relative flex size-11.5 items-center justify-center overflow-hidden rounded-full bg-edge-stone text-white"

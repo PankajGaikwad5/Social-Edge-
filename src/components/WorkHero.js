@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const EASE_OUT = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
-const WORDS = ["Cultures", "Markets", "Brands", "Audiences", "Conversations"];
+const WORDS = ["spaces.", "collections.", "design practices."];
 
 export default function WorkHero() {
   const sectionRef = useRef(null);
@@ -58,7 +58,7 @@ export default function WorkHero() {
 
         <h1 className="mt-6 font-display text-[15vw] leading-[0.98] tracking-[-0.025em] sm:text-[clamp(4rem,10.4vw,12.5rem)]">
           <span className="block overflow-hidden pb-[0.08em]">
-            <span className="work-line-inner block text-white">Work that moves</span>
+            <span className="work-line-inner block text-white">Stories behind</span>
           </span>
           <span className="block overflow-hidden pb-[0.1em]">
             <span className="work-line-inner block min-h-[1em] whitespace-nowrap text-edge-stone-60">
@@ -69,7 +69,7 @@ export default function WorkHero() {
 
         <div className="mt-10 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-center lg:justify-between">
           <p className="work-trusted font-display text-[clamp(1.4rem,1.8vw,2.2rem)] leading-snug text-concrete">
-            Trusted by 1000+ brands across India, UAE, Australia, US, UK, Japan and more
+            Selected social media work for architects, interior designers and design-led brands.
           </p>
 
           <Magnetic className="work-cta shrink-0">
@@ -80,7 +80,7 @@ export default function WorkHero() {
                 EASE_OUT
               )}
             >
-              <span className="font-display text-[1.3rem] leading-none">Start yours</span>
+              <span className="font-display text-[1.3rem] leading-none">Explore the work</span>
               <span
                 data-magnetic-inner
                 className="relative flex size-11.5 items-center justify-center overflow-hidden rounded-full bg-edge-stone text-white"

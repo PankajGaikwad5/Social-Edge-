@@ -59,11 +59,12 @@ export default function AboutStats({ stats = STATS }) {
 
         gsap.utils.toArray(".stat-value").forEach((el) => {
           const counter = { v: 0 };
+          const pad = Number(el.dataset.pad) || 0;
           gsap.to(counter, {
             v: Number(el.dataset.value),
             duration: 2,
             ease: "power2.out",
-            onUpdate: () => (el.textContent = Math.round(counter.v)),
+            onUpdate: () => (el.textContent = String(Math.round(counter.v)).padStart(pad, "0")),
             scrollTrigger: reveal,
           });
         });
@@ -103,8 +104,8 @@ export default function AboutStats({ stats = STATS }) {
             <span className="stat-dash block h-0.75 w-7 origin-left rounded-full bg-edge-stone transition-[width] duration-500 group-hover:w-11" />
 
             <p className="mt-6 font-display text-[clamp(4rem,5.4vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.02em] text-white">
-              <span className="stat-value" data-value={stat.value}>
-                {stat.value}
+              <span className="stat-value" data-value={stat.value} data-pad={stat.pad}>
+                {stat.pad ? String(stat.value).padStart(stat.pad, "0") : stat.value}
               </span>
               {stat.suffix}
             </p>

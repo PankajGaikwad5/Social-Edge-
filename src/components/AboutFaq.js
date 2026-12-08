@@ -32,7 +32,7 @@ const FAQS = [
   },
 ];
 
-export default function AboutFaq({ faqs = FAQS }) {
+export default function AboutFaq({ faqs = FAQS, lines = ["Common", "questions"] }) {
   const sectionRef = useRef(null);
   const [open, setOpen] = useState(null);
 
@@ -68,7 +68,7 @@ export default function AboutFaq({ faqs = FAQS }) {
     <section ref={sectionRef} className="bg-edge-black px-6 py-20 lg:px-10 lg:py-22">
       <div className="mx-auto grid max-w-372 gap-10 lg:grid-cols-2 lg:gap-20">
         <h2 className="faq-heading font-display text-[clamp(2.6rem,3.4vw,4rem)] leading-[1.02] text-white">
-          {["Common", "questions"].map((line) => (
+          {lines.map((line) => (
             <span key={line} className="block overflow-hidden pb-[0.12em]">
               <span className="faq-line-inner block">{line}</span>
             </span>

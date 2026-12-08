@@ -33,7 +33,7 @@ export default function EventCoverage() {
         });
         gsap.to(".ev-rec", { opacity: 0.2, duration: 0.6, ease: "sine.inOut", repeat: -1, yoyo: true });
 
-        let shots = 408;
+        const total = String(SHOTS).padStart(2, "0");
         const tl = gsap.timeline({ repeat: -1 });
         gsap.utils.toArray(".ev-thumb").forEach((thumb, i) => {
           const at = 0.6 + i * 1.3;
@@ -41,8 +41,7 @@ export default function EventCoverage() {
             .fromTo(".ev-focus", { scale: 1.25 }, { scale: 1, duration: 0.35, ease: "power2.out" }, at - 0.3)
             .fromTo(thumb, { opacity: 0, y: -14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, at + 0.1)
             .add(() => {
-              shots += 1;
-              counter.textContent = `Shots ${String(shots).padStart(4, "0")}`;
+              counter.textContent = `Frame ${String(i + 1).padStart(2, "0")} / ${total}`;
             }, at);
         });
         tl.to({}, { duration: 1.2 }).to(".ev-thumb", { opacity: 0, duration: 0.5, stagger: 0.05 });
@@ -63,8 +62,8 @@ export default function EventCoverage() {
       <span className="pointer-events-none absolute -bottom-24 left-[10%] size-96 rounded-full bg-white/5 blur-3xl" />
 
       <div className="relative flex items-center justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Live coverage · Launch night</span>
-        <span className="ev-count text-[10px] tabular-nums text-white/55">Shots 0408</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Design events · Live coverage</span>
+        <span className="ev-count text-[10px] tabular-nums text-white/55">Frame 01 / 05</span>
       </div>
 
       {/* Viewfinder */}
@@ -112,8 +111,8 @@ export default function EventCoverage() {
       </div>
 
       <div className="relative mt-4 flex items-center justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Photo · Video · Same-day edits</span>
-        <span className="text-[10px] text-edge-stone-60">Delivered in 24h</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Photo · Video · Event highlights</span>
+        <span className="text-[10px] text-edge-stone-60">From the event to the feed</span>
       </div>
     </div>
   );

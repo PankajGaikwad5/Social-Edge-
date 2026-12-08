@@ -26,7 +26,7 @@ export default function CustomWebDevelopmentPage() {
       />
       <AboutStats stats={STATS} />
       <ServiceIncluded title="What's included" items={INCLUDED} />
-      <ServiceProcess eyebrow="How we work" lines={["Four steps,", "no surprises."]} steps={PROCESS} />
+      <ServiceProcess eyebrow="How we work" lines={["From the first brief", "to the next post."]} steps={PROCESS} />
       <AboutFaq />
       <ExploreMore links={EXPLORE} />
       <ServiceGuide {...GUIDE} />

@@ -229,14 +229,19 @@ function FaqChapter({ chapter, index }) {
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
       <div className="self-start lg:sticky lg:top-32">
         <ChapterHead index={index} title={chapter.title} />
-        <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.24em] text-edge-stone">
-          {chapter.faqs.length} questions, answered
-        </p>
+        {chapter.showCount && (
+          <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.24em] text-edge-stone">
+            {String(chapter.faqs.length).padStart(2, "0")} questions, answered
+          </p>
+        )}
         <Link
           href="/contact"
-          className="group mt-6 inline-flex h-11.5 items-center gap-3 rounded-full border border-white/40 px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-500 hover:border-white"
+          className={cn(
+            "group inline-flex h-11.5 items-center gap-3 rounded-full border border-white/40 px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-500 hover:border-white",
+            chapter.showCount ? "mt-6" : "mt-7"
+          )}
         >
-          Ask us yours
+          {chapter.cta ?? "Ask us a question"}
           <ArrowRight size={14} strokeWidth={1.75} className="transition-transform duration-500 group-hover:translate-x-1" />
         </Link>
       </div>

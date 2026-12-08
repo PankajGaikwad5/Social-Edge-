@@ -59,7 +59,7 @@ export default function CampaignCrop() {
       <span className="pointer-events-none absolute -bottom-24 left-[10%] size-96 rounded-full bg-white/5 blur-3xl" />
 
       <div className="relative flex items-center justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">One shoot · every placement</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">One concept · multiple formats</span>
         <span className="crop-count text-[10px] tabular-nums text-white/55">Crop 02 / 04</span>
       </div>
 

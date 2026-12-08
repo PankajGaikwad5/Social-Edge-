@@ -62,8 +62,8 @@ export default function ShootCallSheet() {
       <span className="pointer-events-none absolute -bottom-24 left-[10%] size-96 rounded-full bg-white/5 blur-3xl" />
 
       <div className="relative flex items-center justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Call sheet · Day 01</span>
-        <span className="text-[10px] text-white/55">Crew 06 · Wrap 18:00</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Project coverage · Shot list</span>
+        <span className="text-[10px] text-white/55">Space · Material · Detail</span>
       </div>
 
       <div className="relative mt-6 flex items-center gap-[7%]">

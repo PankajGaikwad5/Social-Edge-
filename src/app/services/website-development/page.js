@@ -31,9 +31,11 @@ export default function WebsiteDevelopmentPage() {
       <ServiceHero
         href={HREF}
         title="Website Development"
+        eyebrow="Services"
         lines={["Website", "Development"]}
-        tags={["120+ websites", "95% conversion", "Conversion-focused design"]}
-        blurb="Sites that load fast, read clearly and convert."
+        tags={["Project portfolios", "Studio websites", "Brand websites"]}
+        blurb="Websites for architecture practices, interiors studios and design brands. Give visitors room to explore your work, understand what you do and get in touch."
+        cta="Discuss your website"
       />
       <BrandGrid
         eyebrow="15 websites, live"

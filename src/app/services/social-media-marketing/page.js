@@ -56,9 +56,10 @@ export default function SocialMediaMarketingPage() {
       <ServiceHero
         href={HREF}
         title="Social Media Marketing"
+        eyebrow="Services"
         lines={["Social Media", "Marketing"]}
-        tags={["1.3B views", "500+ brands", "Scalable growth"]}
-        blurb="Feeds that build brands: calendars, community and trend-led creative."
+        tags={["Instagram", "LinkedIn", "Pinterest", "YouTube"]}
+        blurb="We help architecture and interiors studios and design brands decide what to share and where. We plan, create and publish the content, then use what we learn to shape what comes next."
       />
       <BrandGrid title="Brands we've grown on social" brands={BRANDS} />
       <ServiceCases title="Proof, in three" cases={PROOF_CASES} />

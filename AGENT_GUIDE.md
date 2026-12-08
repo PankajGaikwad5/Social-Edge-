@@ -2,7 +2,149 @@
 
 Read this together with `AGENTS.md` and `BRAND_GUIDELINES.md` before touching anything. It covers what exists, how it is built, the rules the owner enforces, and the traps already hit.
 
-## 0. Where we left off (2026-12-07)
+## 0. Where we left off (2026-12-08)
+
+Copy pass across **About**, **Work** and the **service pages**, driven by owner-supplied "Content
+Replacement Table" screenshots, one section at a time. Nothing was verified in a browser: lint +
+`curl` status codes only.
+
+The session ran in two halves. The first half (About, Work, four service heroes) rewrote the
+**shared** `brandServiceContent.js`; the second half took **four shoot pages fully self-contained**
+(Campaign, Event, Project, Interviews & Testimonials) without touching the shared file again. If you
+are picking this up mid-pass, read "Shoot pages" below before anything else - it is the current
+working pattern.
+
+**Commit state:** the owner committed the About-page work mid-session as `f321cad` ("changes").
+Everything after it - Work page, all service pages, `brandServiceContent.js`, the scoping props,
+`SayHello` offices and this guide - is **uncommitted**. The owner commits when they choose; do not
+commit for them.
+
+**The owner's working method this session:** they paste a screenshot of a live section plus a
+replacement table, section by section. Apply the table's **text only**. They said twice, explicitly,
+"ignore any design/layout change it mentions, only content".
+
+### Rules established this session (these override what a table says)
+
+1. **Never rename a service page's big title away from its navigation label.** Several tables tried
+   (Project Video Shoot -> "Video Production", Social Media Marketing -> "Social Media & Strategy",
+   Performance Marketing -> "Paid Campaigns & Collaborations"). All were applied, then reverted on
+   instruction. The H1, the breadcrumb and `metadata.title` must match `SERVICE_GROUPS` in
+   `Navbar.js`. Apply the eyebrow, tags, body and CTA from the table; leave the title.
+2. **Every service page gets its own data.** Stated when the Creative Shoot deck arrived: "only
+   specifically for creative shoot, don't change it anywhere else, every service will have different
+   data on these". Do not edit `lib/brandServiceContent.js` for one page's copy - give the page its
+   own constants (see Creative Shoot below for the pattern).
+3. Keep accented characters (`décor`). Straight apostrophes elsewhere, matching the codebase.
+4. Never invent an address. Two office addresses were wanted; the agent asked and waited.
+
+### Props added so shared components could be scoped (all default to previous behaviour)
+
+| Component | New prop | Default |
+|---|---|---|
+| `AboutTeam` | `body` | the old recruiting paragraph |
+| `AboutFaq` | `faqs` | its own 11-question default set |
+| `ServiceHero` | `eyebrow`, `cta` | `Services · {title}`, "Start a project" |
+| `ServiceSplitHero` | `cta` | "Start a project" |
+| `ServiceGuide` faq chapter | `chapter.showCount`, `chapter.cta` | hidden, "Ask us a question" |
+| `AboutFaq` | `lines` (the two-line heading) | `["Common", "questions"]` |
+| `AboutStats` | `stat.pad` (zero-pads the big figure) | off; `1` renders `01` at `pad: 2` |
+
+Reach for this pattern whenever a table targets one page but the component is shared. Check the
+usage count first (`AboutFaq` is on 17 pages, `ServiceHero` on 4, `ServiceSplitHero` on 15).
+
+### About page
+
+- **`AboutValues`**: the four cards became the owner's **six** (Keep your point of view / Make
+  reviews easy / Choose the right format / Keep timelines clear / Check the details / Clear
+  reporting). This fixes the lone-card-on-row-2 problem from the last session: six fill
+  `lg:grid-cols-3` as two clean rows. No layout change was needed - `TONES` already held six colours
+  and the reveal stagger was already `grid: [2, 3]`.
+- **`AboutVision`**: statement -> "We want architects, interior designers and design brands to be
+  known for their point of view and found by people who value it."
+- **`AboutTeam`**: headline -> THE PEOPLE / BEHIND / THE WORK; new three-role paragraph. Careers
+  passes the old paragraph explicitly via the new `body` prop and keeps its own two-line headline.
+- **`AboutFaq`**: the About page now passes its own four questions (`FAQS` in `about/page.js`). The
+  16 service pages still render the default set.
+- **`AboutMore`**: chapter 01 -> "From brief to publish" (Find the story / Make and review / Publish
+  and learn); chapter 02 -> "What we help studios do" (two cards).
+
+### Work page
+
+- **`WorkHero`**: "Stories behind" + typewriter `spaces. / collections. / design practices.`
+  (five words down to three), new support line, CTA label "Explore the work".
+- **`WorkStudio`**: eyebrow "Campaign shoots", headline "WE FILM" + cycling
+  `Spaces. / Furniture. / Collections.`, new paragraph, CTA "Plan a shoot", secondary link
+  "Watch the showreel". `DISCIPLINES` marquee cut 8 -> 5 (Design for social / Websites / Social media
+  & strategy / Paid campaigns & collaborations / Video production); the owner kept Websites against
+  the table's instruction to remove it.
+
+### Service pages
+
+Hero copy applied to `social-media-marketing`, `project-video-shoot`, `website-development` and
+`performance-marketing` - eyebrow, tags, blurb, CTA each time, titles untouched.
+
+**Shared `lib/brandServiceContent.js` was rewritten** before rule 2 above was stated, so these
+changes hit all 15 split-hero pages:
+
+- `STATS` -> 350+ Clients Served / 7+ Years of Experience / 5M+ Instagram Followers Added /
+  100M+ Total Views Clocked. (This removed the last "Jaipur" from the service pages.)
+- `PROCESS` -> Get to know your work / Agree on a plan / Create and review / Publish and refine,
+  and the heading on all 15 pages -> "From the first brief" / "to the next post."
+- `STEPS` -> Review your channels / Build the calendar / Create the content / Review together /
+  Schedule and publish / Review performance. **`GUIDE.marquee` is derived from these titles**, so
+  the outline marquee changed too and now repeats the word "Review" twice.
+- Guide chapters 01-05 rewritten (The story behind the work / How we manage your social channels /
+  Where your work belongs / What we handle for you / Social Media & Strategy FAQs, six questions).
+  The FAQ count line was deleted and the CTA renamed to "Ask us a question" **in the component**;
+  both are now opt-in per chapter.
+
+**`creative-shoot` is the reference for a fully self-contained service page.** It imports only
+`EXPLORE`, `GUIDE` and `STATS` from the shared file and defines its own `WHAT_WE_DO`, `PROCESS`,
+`FAQS` and `CREATIVE_GUIDE`. The guide object is built by spreading the shared one and overriding
+`eyebrow`, `tag`, `statement`, `marquee` and a `CHAPTERS` array merged per index
+(`GUIDE.chapters.map((chapter, i) => ({ ...chapter, ...CHAPTERS[i] }))`), so a chapter can override
+just its title or its whole body. Chapters 01-05 are Creative Shoot's own; **06 and 07 still carry
+shared bodies under new labels**. `CreativeMood`'s three panel labels were rewritten too (the
+top-left one is animated and is rewritten by the GSAP loop each cycle).
+
+### Offices
+
+`OFFICES` in `SayHello.js` - Mumbai is now the real address
+(Shah Industrial Estate, 1001 Parinee I, 7-A, Andheri West, Mumbai, Maharashtra 400053) and Dubai is
+"Design Bay, Dubai". Two offices only. The owner noted Mumbai is shared with Karan Desai Architecture
++ Design - two companies in one unit - but **only the Social Edge name is to appear**. Both phone
+numbers are still placeholders.
+
+### Still open from this session
+
+1. **`AboutTeam`'s image strip was not done.** The table asks for verified Social Edge imagery with
+   the captions "Planning a project story", "Designing a carousel", "Editing a project reel" used
+   only where the activity is visible. No real photos exist in the repo, so the ten Unsplash stock
+   shots remain and no captions were added - labelling stock photos with those lines would state
+   something false. There is also no caption UI yet; building one is a design change.
+2. **`AboutMore` chapter 03 is knowingly stale.** Its table would have made it a second section
+   headed "How we work with you" with four cards that duplicate three `AboutValues` titles. Flagged;
+   the owner said **"leave it for now"**. Do not apply it without asking again.
+3. **`AboutMore`'s outline marquee** still scrolls "Transparency · Honest Communication ·
+   Results-Driven Partnerships" - the retired chapter-01 card titles. Owner has not supplied
+   replacements.
+4. **Two `AboutMore` anchor ids no longer match their headings** (`redefining-trust`,
+   `story-mission`). Nothing links to them, so they are invisible; renaming is cosmetic.
+5. **CTA labels that promise the wrong destination.** `WorkHero`'s "Explore the work" and
+   `WorkStudio`'s "Watch the showreel" both still point at `/contact` and Instagram respectively,
+   with the old arrow icons. The owner was told; no destination supplied yet.
+6. **Possible mobile overflow in `WorkHero`.** Line 2 is `whitespace-nowrap` at `text-[15vw]` and
+   "design practices." is much wider than the longest old word. Never checked at phone width.
+7. **One invented word.** Creative Shoot's "What We Do" card 04 ends "...grow its **presence**." -
+   the screenshot was cut off mid-word at "presen". Confirm it.
+8. **The other 14 split-hero pages now show Creative-Shoot-adjacent headings that do not fit them** -
+   notably the guide's "Social Media & Strategy FAQs" chapter and the social-media-specific guide
+   bodies. Expected: the owner is working through services one at a time.
+9. **SEO questions were dropped.** The 11-question FAQ included the reference's search-targeted
+   wording ("social media management cost in India", "agency in Jaipur", "local vs freelance"). The
+   six replacements are all generic. Deliberate, but it changes what these pages can rank for.
+
+## 0b. Previous session (2026-12-07): home page copy + typography
 
 Home page copy + typography pass, driven by owner-supplied reference screenshots of the Sage Media
 site and a written copy deck. Everything below is uncommitted (owner commits when they ask).
@@ -101,7 +243,7 @@ lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2
    `AboutFaq`, `AboutMore`) still carries Sage-derived copy and placeholder figures (50+ people,
    2 offices), which now reads oddly against a hero that claims design-industry specialism.
 
-### How the owner works (learned the hard way this session)
+### How the owner works (learned during the 2026-12-07 session)
 
 - **"Only content" means only content.** A copy table may still ask for things that are design
   changes — removing numerals, dropping cards, regrouping a grid. Apply the copy, leave the design,
@@ -143,7 +285,16 @@ lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2
    the **hero typewriter keyword** and the **services marquee strip**. The owner tried the reverse
    arrangement and rejected it. If a new section needs a font, pick by role — is it a title or is it
    interface — and never edit `globals.css` font tokens to solve a one-component problem.
-7. **Communication:** short updates, be honest about what was and was not verified.
+7. **A service page's big title always matches its navigation label.** Content decks will try to
+   rename it; apply everything else in the table and leave the H1, breadcrumb and `metadata.title`
+   alone. See section 0.
+8. **Per-service data.** Each service page gets its own `What we do` / process / FAQ / guide copy.
+   Scope it to the page rather than editing `lib/brandServiceContent.js`, which 15 pages share.
+   `creative-shoot/page.js` is the worked example.
+9. **"Only content" also means "only the text in the table".** When a table's current-text column
+   does not match what is on screen, say so rather than applying it - the owner sometimes sends an
+   older revision of a deck (it happened twice this session).
+10. **Communication:** short updates, be honest about what was and was not verified.
 
 ## 3. Pages and sections
 
@@ -184,6 +335,9 @@ Notes on the trickier ones:
 - `components/BlogCover.js`: the ivory grid-paper post cover (blog cards, featured card, ServiceGuide articles). Hover timelines move its `.cover-blob`.
 - `components/ServiceSplitHero.js`: `crumb` (optional breadcrumb), `eyebrow`, `lines`, `body`, `visual`.
 - `AboutStats` takes an optional `stats` prop (About uses its defaults).
+- Scoping props added 2026-12-08, all defaulting to the old hardcoded value: `AboutTeam` `body`,
+  `AboutFaq` `faqs`, `ServiceHero` `eyebrow`/`cta`, `ServiceSplitHero` `cta`, and on a
+  `ServiceGuide` faq chapter `showCount`/`cta`.
 - Recurring patterns: eyebrow label with a stone dot; masked headline lines that rise in; breadcrumb row on inner pages.
 
 ## 5. Theming (light/dark)
@@ -239,6 +393,10 @@ Notes on the trickier ones:
 - Website Development grid shows 10 sites while the eyebrow says 15 (only 10 were visible in the reference).
 - Partner/association slots 02-04 and their logo files; `public/logos` is still empty.
 - Case study `src` images (see "Still open"), the `XX+` hover figures, and every WhatWeDo stat value.
+- Office phone numbers in `SayHello.js` (`+91 98765 43210`, `+971 50 123 4567`). The Mumbai and
+  Dubai **addresses are now real**; do not revert them to the old placeholders.
+- `AboutStats`' own defaults still show the pre-2026-12-08 figures (2 locations / 1000+ brands /
+  7x ROAS / 95% retention) on the **About page**, while the service pages show the new four.
 - **Home page copy is now the owner's own, not Sage placeholder** (hero, showreel overlay, marquee,
   WhyChooseUs, WhatWeDo). It positions the agency around the **architecture, interiors and design
   (AID)** industry — "Trusted by 100+ brands across the architecture, interiors and design

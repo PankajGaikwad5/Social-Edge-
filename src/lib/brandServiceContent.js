@@ -1,12 +1,11 @@
 // Section copy shared by the Brand Solution service pages (from the Social Media Management reference)
 import { postsBySlug } from "@/lib/blogPosts";
 
-// Sample figures from the reference: confirm before launch
 export const STATS = [
-  { value: 3, label: "Locations, 5+ timezones", body: "Jaipur, Mumbai and Dubai, serving India, the UAE, Australia, the US, the UK and Japan." },
-  { value: 1000, suffix: "+", label: "Brands served", body: "From boutique founders to listed companies across four countries." },
-  { value: 7, suffix: "×", label: "Average ROAS", body: "Across 100+ performance accounts on Meta, Google and beyond." },
-  { value: 95, suffix: "%", label: "Client retention", body: "Most brands that start with us are still with us years later." },
+  { value: 350, suffix: "+", label: "Clients Served", body: "Across architecture, interiors, design and beyond." },
+  { value: 7, suffix: "+", label: "Years of Experience", body: "Building brands through strategy, content and creative execution." },
+  { value: 5, suffix: "M+", label: "Instagram Followers Added", body: "Growing audiences across the Instagram accounts we've managed." },
+  { value: 100, suffix: "M+", label: "Total Views Clocked", body: "Across content and campaigns developed for our clients." },
 ];
 
 export const INCLUDED = [
@@ -17,10 +16,10 @@ export const INCLUDED = [
 ];
 
 export const PROCESS = [
-  { title: "Discover", body: "We start by understanding your brand, goals and audience, laying the groundwork for everything that follows." },
-  { title: "Strategise", body: "We translate insight into a tailored strategy with clear KPIs, channels and milestones." },
-  { title: "Create", body: "Our team executes: design, content, code, campaigns, built to match the strategy." },
-  { title: "Deliver", body: "We launch, measure and iterate. You get full visibility on results and the next moves." },
+  { title: "Get to know your work", body: "We look through your portfolio and current channels, then talk through who you want to reach and what you have coming up." },
+  { title: "Agree on a plan", body: "We decide together which projects and ideas to feature, where they belong and what we'll measure." },
+  { title: "Create and review", body: "We develop the copy, layouts and edits, then share them with you for review before they go live." },
+  { title: "Publish and refine", body: "Once the content is live, we look at what people responded to and use that to shape the next plan." },
 ];
 
 export const EXPLORE = [
@@ -31,69 +30,83 @@ export const EXPLORE = [
 ];
 
 export const STEPS = [
-  { title: "Strategy & Planning", body: "Every engagement starts with a strategy, not a posting calendar, built around your audience, competitors and past performance." },
-  { title: "Content Creation & Design", body: "Graphics, reels, carousels and captions produced in your brand voice, so your feed stays consistent." },
-  { title: "Daily Account Handling", body: "Replying to DMs, monitoring mentions, keeping profiles active and responsive, not just scheduled and silent." },
-  { title: "Paid Ad Management", body: "Meta, Instagram and LinkedIn campaigns built and optimised for leads and sales, not just reach." },
-  { title: "Analytics & Reporting", body: "Engagement rate, click-through rate and ROAS, the numbers that show whether it's actually working." },
-  { title: "Influencer & Creator Collaborations", body: "We identify, vet, and manage partnerships with niche creators to amplify your reach authentically." },
+  { title: "Review your channels", body: "We look at your portfolio, current profiles and past performance, then agree on who you want to reach." },
+  { title: "Build the calendar", body: "We map out project reveals, studio stories and launches so you can see what's planned and when." },
+  { title: "Create the content", body: "We write captions, design layouts and edit reels around your studio's voice and visual identity." },
+  { title: "Review together", body: "We check the copy, visuals and edits, then share the content for your approval." },
+  { title: "Schedule and publish", body: "We format and publish approved posts across the channels in your plan." },
+  { title: "Review performance", body: "We look at what people watched, saved or responded to and use those signals to plan what comes next." },
 ];
 
-// Questions 04–09 are from the reference; 01–03, 10 and 11 and all answers are drafts to confirm
 const FAQS = [
-  { q: "How much does social media management cost in India?", a: "It depends on the number of platforms, posting volume and whether paid ads are included. We quote a fixed monthly retainer after a short discovery call, so there are no surprises." },
-  { q: "What is included in a monthly social media management package?", a: "Strategy, a monthly content calendar, design and reels, captions, publishing, daily community management and a monthly performance report. Paid ads and creator collaborations can be added." },
-  { q: "How many posts will you publish each month?", a: "Most brands run 12 to 20 posts a month plus stories, but the number is set by your goals and audience, not a fixed package." },
-  { q: "How do you measure whether social media management is actually working?", a: "We track engagement rate, saves, shares, click-through rate, leads and, where ads run, ROAS. Every monthly report ties those numbers back to the goals agreed at the start." },
-  { q: "Do you also run paid social campaigns and creator collaborations alongside organic content?", a: "Yes. Once organic content is working we layer paid amplification on Meta, Instagram and LinkedIn, and we source, vet and manage creator partnerships." },
-  { q: "What does a social media management agency actually do?", a: "We plan the strategy, produce the content, publish it, manage comments and DMs every day, and report on results, so your channels run consistently without pulling your team off their work." },
-  { q: "Which platform is best for my brand, Instagram, Facebook, or LinkedIn?", a: "It depends on where your customers spend time. Consumer brands usually lead with Instagram, B2B brands with LinkedIn. We recommend the mix after the audit." },
-  { q: "How do I choose the right social media management agency in Jaipur?", a: "Look at work in your category, ask how they report results, and check who will actually handle your account day to day." },
-  { q: "Is a local Jaipur agency better than a remote or freelance option?", a: "A local team can shoot on location and meet you in person, while still offering the range of a full agency. Freelancers suit smaller scopes; agencies suit brands that need consistency across strategy, content and community." },
-  { q: "How quickly will I see an increase in followers or engagement?", a: "Engagement usually improves within the first two to three months as content becomes consistent. Follower growth and sales build over a longer horizon." },
-  { q: "Can you take over accounts another agency or our in-house team has been running?", a: "Yes. We start with an audit of what has been posted and how it performed, then hand over smoothly without a gap in publishing." },
+  {
+    q: "How much does social media management cost?",
+    a: "Pricing depends on the channels you need, how often you want to post and the type of content involved. Once we understand your brief, we'll share a quote with the scope clearly set out.",
+  },
+  {
+    q: "What's included in ongoing social media management?",
+    a: "We handle content planning, captions, design, short-form editing, scheduling, publishing and performance reporting. We agree on the channels, formats and posting frequency with you upfront.",
+  },
+  {
+    q: "How many posts will you publish each month?",
+    a: "We agree on a posting schedule based on your channels, the formats you need and what's coming up in your studio. You'll be able to see what's planned in your content calendar before it goes live.",
+  },
+  {
+    q: "How do you measure whether social media is working?",
+    a: "We agree on what you want social media to help with. For a project reveal, we might look at reach, saves and video views. If the goal is enquiries, we agree upfront on what can be tracked and use the results to guide the next round of content.",
+  },
+  {
+    q: "Do you run paid campaigns and creator collaborations as well?",
+    a: "Yes. We can plan targeted ads or creator collaborations alongside your regular content when they serve a clear goal, such as introducing a collection or supporting a launch. We scope that work separately so you know what's included.",
+  },
+  {
+    q: "What does Social Edge need from our team?",
+    a: "We start with your brand guidelines, available project images or footage, and any upcoming launches or milestones. As the plan takes shape, we'll ask for the project details and approvals we need to get the content ready to publish.",
+  },
 ];
 
 export const CHAPTERS = [
   {
     id: "why-social-fails",
     type: "article",
-    title: "Why most social media fails",
-    highlight: "Most brands treat their social channels like a corporate noticeboard for company announcements and festival greetings.",
-    lead: "The result is completely predictable: low engagement, stagnant follower counts, and absolutely no commercial return. People log on to be entertained, educated, or distracted by their peers. If your feed only talks about what you sell, nobody will pay attention, and the platform algorithms will stop showing your content even to the people who already follow you.",
-    quote: "The other half of the job is active, daily management.",
+    title: "The story behind the work",
+    highlight: "A photograph shows the finished room. A carousel can explain why the layout changed, and a reel can show how the rooms connect.",
+    lead: "Those details give people a clearer sense of how your studio thinks.",
+    quote: "Show the decisions that shaped the work.",
     paragraphs: [
-      "Managing a social presence that actually drives business requires treating each platform natively. What works as a detailed text post on LinkedIn will almost certainly fail as a short form video on Instagram. The real work involves figuring out who your audience is, what formats they actually consume, and producing a constant supply of high quality content that stops them from scrolling. This means writing, designing, shooting, and editing on a daily basis. It also requires a close reading of the analytics to understand which hooks hold attention and which topics cause people to swipe away.",
-      "The other half of the job is active, daily management. Replying to comments, handling customer service queries in direct messages, and engaging with other relevant accounts is what signals to the algorithm that your account is alive. We handle this entire cycle. Social Edge builds the strategy, produces the creative assets, schedules the posts, and manages the daily community interaction. Social media only works when it operates consistently over a long horizon, and consistency is usually the first thing to break when you try to manage it internally.",
+      "We build content around the parts of a project worth spending time with. That might be a material you tested, a detail you worked through on site or a decision that changed the way the space is used.",
     ],
   },
   {
     id: "consistency",
     type: "steps",
-    title: "Consistency beats chaos",
-    intro: "Every account follows the same sequence: strategy first, then content and daily engagement, paid amplification once organic is working, and reporting throughout.",
+    title: "How we manage your social channels",
+    intro: "We agree on what to share, build a plan around your studio's work and review how each round of content performs.",
     steps: STEPS,
   },
   {
     id: "how-we-manage",
     type: "timeline",
-    title: "How we manage social accounts",
+    title: "Where your work belongs",
     steps: [
-      { title: "Audit and Strategy", body: "We analyse your existing audience data and competitor activity to define exactly which content formats will perform best for your brand." },
-      { title: "Calendar Creation", body: "Our team plans a full month of content in advance so you always know exactly what is going out and when." },
-      { title: "Asset Production", body: "We write the captions, design the graphics, and edit the short form video required to fill your approved content calendar." },
-      { title: "Daily Moderation", body: "We monitor the accounts every day to publish the posts, reply to comments, and manage the direct messages from your customers." },
+      { title: "Instagram", body: "Give people a closer look at a finished project through walkthroughs, detail carousels and stories from site." },
+      { title: "LinkedIn", body: "Share a founder's perspective, a decision that shaped a project or something the studio learned along the way." },
+      { title: "Pinterest", body: "Help people discover your work as they gather references for rooms, materials and design ideas." },
+      { title: "YouTube", body: "Give walkthroughs, interviews and project films more room to tell the full story." },
     ],
   },
   {
     id: "full-service",
     type: "article",
-    title: "What full-service account handling includes",
+    title: "What we handle for you",
     highlight:
-      "Work begins with an audit of your existing audience data and competitor activity, which tells us exactly which content formats will perform for your brand before anything is posted.",
-    lead: "From that strategy we plan a full month of content in advance, so you always know what is going out and when. Our team then produces everything the calendar needs, captions written in your voice, graphics designed to a consistent system, and short-form video edited for each platform's native format. Publishing is only half the job: accounts are monitored daily, with comments answered, direct messages handled and mentions tracked, because active engagement is what signals to algorithms that a profile is alive. Once organic content is working, paid amplification is layered on, and reporting throughout covers engagement rate, click-through rate and ROAS rather than vanity metrics.",
+      "We handle content planning, captions, design, short-form editing, publishing and performance reporting for the channels in your plan.",
+    lead: "We agree on the formats and posting frequency before work begins.",
+    paragraphs: [
+      "If you need a project shoot, paid advertising or creator collaborations, we can scope those around the brief. If you'd like help with comments and DMs, tell us what you need so we can confirm coverage upfront.",
+    ],
   },
-  { id: "faq", type: "faq", title: "FAQ about Social Media Management", faqs: FAQS },
+  { id: "faq", type: "faq", title: "Social Media & Strategy FAQs", faqs: FAQS },
   {
     id: "latest",
     type: "articles",

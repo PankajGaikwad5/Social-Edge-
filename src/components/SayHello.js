@@ -32,8 +32,8 @@ const HEADLINE = [
 // Sample offices: replace with the real numbers and addresses before launch
 
 const OFFICES = [
-  { city: "Mumbai", tag: "HQ · India", zone: "Asia/Kolkata", phone: "+91 98765 43210", address: "1204, Edge House, Bandra Kurla Complex, Mumbai, Maharashtra" },
-  { city: "Dubai", tag: "UAE", zone: "Asia/Dubai", phone: "+971 50 123 4567", address: "Office 1702, Bay Square 4, Business Bay, Dubai" },
+  { city: "Mumbai", tag: "HQ · India", zone: "Asia/Kolkata", phone: "+91 98765 43210", address: "Shah Industrial Estate, 1001 Parinee I, 7-A, Andheri West, Mumbai, Maharashtra 400053" },
+  { city: "Dubai", tag: "UAE", zone: "Asia/Dubai", phone: "+971 50 123 4567", address: "Design Bay, Dubai" },
 ];
 
 function subscribeToMinute(callback) {
