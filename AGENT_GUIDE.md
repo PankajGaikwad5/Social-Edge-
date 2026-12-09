@@ -2,15 +2,183 @@
 
 Read this together with `AGENTS.md` and `BRAND_GUIDELINES.md` before touching anything. It covers what exists, how it is built, the rules the owner enforces, and the traps already hit.
 
-## 0. Where we left off (2026-12-09)
+## 0. Where we left off (2026-12-09, second pass)
+
+**All six remaining split-hero service pages were taken fully self-contained**, and the Email
+Marketing mismatch below was resolved. This pass was **not** deck-driven: the owner asked to "fill in
+the rest of the content text stuff as per their pages title and such" and supplied **two PDFs in
+`public/`** (`Social Edge Deck_Clients.pdf`, `Social Edge Deck_Hiring.pdf`) as source material.
+**All of the copy in these six pages is the agent's words, grounded in those decks** - flag it if the
+owner reviews. Verified with `npx eslint src` (0 errors; the 8 `<img>` warnings are pre-existing and
+in untouched components) and `curl` 200 on all 15 service routes. **Nothing was seen in a browser.**
+
+| Page | H1 (unchanged) | Stats strip |
+|---|---|---|
+| `social-media-management` | Social Media Management | agency figures |
+| `original-content-copy` | Original Content & Copywriting | agency figures |
+| `campaign-planning` | Campaign Planning | agency figures |
+| `brand-launch-rebranding` | New Brand Launch & Rebranding | agency figures |
+| `marketing-automation` | Marketing Automation | **01-04 stages** |
+| `email-marketing` | Email Marketing | **01-04 stages** |
+
+Each page now holds its own `*_STATS`, `*_INCLUDED`, `*_PROCESS`, `*_FAQS` (mid-page), `GUIDE_FAQS`
+(eight in the guide), `CHAPTERS`, `*_MARQUEE`, `*_GUIDE` and `*_EXPLORE`, following the
+`campaign-shoot` pattern exactly: `CHAPTERS` is sparse, indices 0-4 and 6 are the page's own and
+**index 5 is literal `undefined`** so chapter 06 "Latest articles" keeps the shared body.
+**`src/lib/brandServiceContent.js` was not touched** - confirmed with `git diff --stat src/lib/`.
+All 15 split-hero pages are now either self-contained or (the four below) partly scoped.
+
+### What the PDFs gave us
+
+Both decks share an About/Services/Clients section; the hiring deck adds culture and process.
+Material worth reusing:
+
+- **Tagline** "Connect and Convert". **Mumbai | Dubai** only - consistent with the two-office story.
+- **The four agency figures are real and already live**: 350+ clients served, 7+ yrs experience,
+  5M+ IG followers added, 100M+ total views clocked. The shared `STATS` matches the deck exactly.
+- **Six-stage pipeline** (hiring deck, "How work flows"): Discovery + Strategy → Content Ideation →
+  Production → Review + QC → Delivery + Posting → Analytics + Insights. This became
+  `social-media-management`'s guide chapter 02, and the model for the other five pages' six-step
+  chapters. **The `steps` renderer slices `[0,3]` and `[3,6]`, so that chapter needs exactly six.**
+- **Platform rationale**, used almost verbatim as `social-media-management`'s timeline chapter:
+  Instagram (showcase designs, attract premium clients), LinkedIn (industry expert, connect with
+  developers), Pinterest (immersive project stories, brand authority), YouTube (shareable
+  inspiration-led visuals, long-term project enquiries).
+- **Roles**: Social Media Manager (client communication, strategy, timelines), Graphic Designer
+  (visual quality, brand consistency, turnaround), Video Editor (pacing, retention, storytelling).
+- **Named clients**: Karan Desai Architecture + Design, Sumessh Menon Associates, Studio Osmosis,
+  Komal Sachdev. **Real before/after case figures are in the client deck** (Karan Desai 20.3K→73.1K
+  followers and 32.1%→80.4% engagement in <1yr; Sumessh Menon 64.2K→74.4K and 48.6%→78.1% in <6mo;
+  LinkedIn 1K→7.2K followers in 3 months). **None of these were put on the site** - no deck asked
+  for them and they belong to case studies, which still carry invented `XX+` figures. **This is the
+  obvious source for fixing that.**
+
+### Email Marketing: resolved
+
+The page had carried content-strategy copy applied from a deck written for another service (see the
+2026-12-09 first-pass notes further down). The owner said "email marketing is included rework on that
+too", so **every section is now email copy**. Specifically fixed:
+
+- "What's Included" card 03, which was literally headed **"Social Media Management"**.
+- The headline stat **"5M+ Instagram Followers Added"** - replaced by the 01-04 stage strip rather
+  than an invented open rate. Same reasoning on `marketing-automation`: follower and view counts say
+  nothing about an enquiry process, and no email or automation metrics were invented anywhere.
+- `metadata.description`, which still quoted the deleted "the channel you own" hero line.
+- **Explore More links 01 and 04**, whose labels ("Marketing & Brand Promotion", "Content &
+  Strategy") named no real service. **Every link label on all six pages is now an exact
+  `SERVICE_GROUPS` name on its own route** - verified by diffing the labels against `Navbar.js`, and
+  all 14 referenced route folders exist.
+- **`EmailFlow` was deliberately left untouched.** Its envelope icons and "06 STAGES" dial now fit
+  the page again, because the copy is about email. The dial could go back to an open-rate percentage,
+  but that is rewiring an animation, and the owner said "no redesign of anyway just the text content".
+
+### Deliberate choices worth knowing
+
+- **No platform, tool or CMS is named** on `marketing-automation` or `email-marketing`, and no price,
+  timeline or performance claim appears anywhere in the six pages' FAQs - same discipline as the
+  `custom-web-development` answers.
+- **Both FAQ sets were kept per page** (four mid-page, eight in the guide), as on the shoot pages.
+  Don't deduplicate them.
+- **Process headings are two masked lines**, as always: "From the first brief / to the next post.",
+  "From the first draft / to the final word.", "From one idea / to every channel.",
+  "From where you stand / to what you stand for.", "From first enquiry / to signed project.",
+  "From your first list / to a send worth opening."
+- `tag` in the guide header is per page now: "Brand & Creative" on the four Brand Solution pages,
+  **"Tech & Automation"** on `email-marketing` and `marketing-automation`.
+- **`original-content-copy`'s H1 and navbar label still differ** ("Original Content & Copywriting" vs
+  `SERVICE_GROUPS`' "Original Content & Copy"). Pre-existing; left alone under preference 7, which
+  says not to touch the title. Worth an owner ruling.
+
+### Still open after this pass
+
+1. **The two PDFs are sitting in `public/`**, so they are publicly served at
+   `/Social Edge Deck_Clients.pdf` and `/Social Edge Deck_Hiring.pdf` (16 MB and 8 MB, untracked).
+   They were put there to share them with the agent. **Ask the owner whether to keep, move out of
+   `public/` or delete them** before launch.
+2. **The real case-study figures above are still not on the site**; `XX+` hover text remains.
+3. **`STATS` and `EXPLORE` are still shared** on `video-editing-animation`, `graphic-designing` and
+   `performance-marketing`; `STATS` on `custom-web-development`. Those four also **still spread the
+   shared `GUIDE`**, so they remain the only pages showing the "Social Media & Strategy FAQs"
+   chapter. They were left untouched on instruction ("the other ones untouched").
+4. **The shared `brandServiceContent.js` is now used by only those four pages.** Its copy is social
+   media management copy, which fits none of them. Scoping them is the last service-page job.
+5. Everything from the first 2026-12-09 pass below that was not about these six pages still stands -
+   blog dates and read times, `/blog/<slug>`, the hero film edge strip, case-study imagery.
+
+## 0a. Earlier on 2026-12-09 (first pass: five pages + the blog)
 
 Copy pass across **five split-hero service pages**, same method as 2026-12-08: the owner pastes a
 screenshot of a live section plus a "Content Replacement Table", one section at a time, and the
 table's **text only** gets applied. Verified with `npx eslint` on each touched file and `curl` status
 codes (all 200). **Nothing was seen in a browser.**
 
-**Commit state:** HEAD is `bc02581`. Everything from the 2026-12-08 session plus all of today is
-**uncommitted**. The owner commits when they choose; do not commit for them.
+**Commit state:** the owner committed and pushed everything as `2652ed0` ("changes") at the end of
+the session - the 2026-12-08 work and all of 2026-12-09. Working tree clean, branch up to date with
+`origin/master`. The owner commits when they choose; do not commit for them.
+
+Two blocks of work: **five service pages** (the table further down this section) and **the whole blog index**
+(immediately below).
+
+### The blog: all 19 posts rewritten, categories renamed
+
+The entire `/blog` index was taken from Sage-reference placeholder to the owner's own copy, in five
+decks of 3-4 cards each plus the featured card. **All 19 posts now carry owner copy**; no placeholder
+vocabulary survives (`grep -in "D2C|ChatGPT|Navratri|retainer|ROAS|chatbot|jewellery|SEO"`
+on `lib/blogPosts.js` returns nothing).
+
+**The five category pills were renamed**, in `BLOG_CATEGORIES` and on every post:
+
+| Was | Now |
+|---|---|
+| Brand Solutions | Brand & Positioning |
+| Film & Photography | Content & Strategy |
+| Media Solutions | Film & Production |
+| SEO | Platform Insights |
+| Tech Solutions | AID Perspectives |
+
+**The rename table was positional, so it scrambled four posts' categories** - a Film & Photography
+post became "Content & Strategy", Media Solutions posts became "Film & Production". Every one of
+those was corrected by a later deck, which reassigned categories per post. Final spread:
+Brand & Positioning 5, Content & Strategy 5, AID Perspectives 4, Film & Production 3,
+Platform Insights 2. **If another bulk rename ever arrives, expect the same scramble and check each
+post's category against its subject afterwards.**
+
+**Static labels changed** (not in `blogPosts.js`): `{posts.length} posts` → `articles` and the
+featured eyebrow "Latest" → "Featured" and its CTA "Read" → "Read article", all in `BlogIndex.js`;
+"Social Edge · Blog" → "Social Edge · Journal" in `BlogCover.js`. **The grid cards' own "Read →" was
+left alone** - the deck's CTA row sat in the featured-card section, and later decks confirmed
+"READ →" unchanged for cards.
+
+**Slugs were renamed to match the new titles.** The old ones described the old placeholder subjects
+(`b2b-social-media-strategy-india` for a post now called "Why Every Design Business Needs Its Own
+Digital Strategy"). Free to do now because **`/blog/<slug>` does not exist** - all 19 cards 404
+either way - and nothing external links to them. It will not be free later.
+
+**⚠ Three of those slugs are referenced by `postsBySlug` in `brandServiceContent.js`** (the guide's
+"Latest articles" chapter): they were updated in the same pass to
+`why-design-business-needs-digital-strategy`, `managing-social-media-design-studio`,
+`social-media-mistakes-design-studios`. **`postsBySlug` filters out misses silently**, so a stale
+slug there empties that chapter on every shared-guide page with no error. Always
+`grep -rn "<old-slug>" src` before renaming a post.
+
+**Numbering was asked about twice and left alone.** `no` is computed (`length - i`, oldest = 1), so it
+is not text. The featured deck asked for "No. 01" and a later deck asked to swap No. 6 and No. 4;
+both would need the sort flipped or posts reordered against their dates. **Two later decks then said
+"dynamic article numbers", settling it.** The featured card renders the word "Featured" instead of a
+number anyway, so its "No. 01" never appears.
+
+**Dates and read times were never supplied** - every deck marked them `[ACTUAL PUBLICATION DATE]` and
+`[ACTUAL READING TIME]`. All 19 keep their original placeholder dates (Mar-Oct 2026) and 2-5 min read
+times. **These are the blog's remaining placeholders.**
+
+**The featured post was rewritten in place rather than inserted.** Its deck described a new article
+with a placeholder date, which would also have forced the numbering question. The existing newest
+post (the Google AI Mode one) was simply given the new title, excerpt and category, keeping its
+27 Oct 2026 date and No. 19 slot. The owner approved this.
+
+**The last "Jaipur" in the blog is gone** (the Jaipur agency post became "Beyond Followers: Building
+Relationships in the Design Industry"). With the shared guide's locations fixed the same day, the
+site-wide Jaipur cleanup is complete.
 
 ### Pages taken off the shared copy today
 
@@ -142,11 +310,15 @@ written. Everything else applied today is verbatim from the decks.
    Strategy FAQs" chapter and social-media guide bodies. Only the links inside chapter 07 were fixed.
 6. **`STATS` and `EXPLORE` are still shared** on video-editing, graphic-designing and
    performance-marketing - no deck arrived for those two sections on those pages.
-7. **Remaining split-hero pages still fully on shared copy:** `social-media-management`,
+7. **The blog's dates and read times are still placeholders** - no deck supplied either. 19 posts
+   carry Mar-Oct 2026 dates and 2-5 min read times that were invented for the reference build.
+8. **`/blog/<slug>` still does not exist**, so all 19 cards 404. Slugs were renamed freely today on
+   that basis; once post pages ship, renaming costs redirects.
+9. **Remaining split-hero pages still fully on shared copy:** `social-media-management`,
    `original-content-copy`, `campaign-planning`, `brand-launch-rebranding`, `marketing-automation`.
    Done so far: the five shoot pages (2026-12-08) and the five above.
 
-## 0a. Previous session (2026-12-08)
+## 0b. Previous session (2026-12-08)
 
 Copy pass across **About**, **Work** and the **service pages**, driven by owner-supplied "Content
 Replacement Table" screenshots, one section at a time. Nothing was verified in a browser: lint +
@@ -368,7 +540,7 @@ numbers are still placeholders.
    wording ("social media management cost in India", "agency in Jaipur", "local vs freelance"). The
    six replacements are all generic. Deliberate, but it changes what these pages can rank for.
 
-## 0b. Previous session (2026-12-07): home page copy + typography
+## 0c. Previous session (2026-12-07): home page copy + typography
 
 Home page copy + typography pass, driven by owner-supplied reference screenshots of the Sage Media
 site and a written copy deck. Everything below is uncommitted (owner commits when they ask).
@@ -511,7 +683,7 @@ lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2
    interface — and never edit `globals.css` font tokens to solve a one-component problem.
 7. **A service page's big title always matches its navigation label.** Content decks will try to
    rename it; apply everything else in the table and leave the H1, breadcrumb and `metadata.title`
-   alone. See section 0.
+   alone. See sections 0 and 0b.
 8. **Per-service data.** Each service page gets its own `What we do` / process / FAQ / guide copy.
    Scope it to the page rather than editing `lib/brandServiceContent.js`, which 15 pages share.
    `creative-shoot/page.js` is the worked example.
@@ -528,7 +700,7 @@ lucide `BadgeCheck` standing in for a real logo, and the grid is `sm:grid-cols-2
 | `/about` | `src/app/about/page.js` | `AboutHero` → `AboutStats` → `AboutValues` → `AboutVision` → `AboutTeam` → `AboutFaq` → `AboutMore` |
 | `/work` | `src/app/work/page.js` | `WorkHero` → `WorkCases` → `WorkServices` → `WorkIndustries` → `WorkStudio` |
 | `/contact` | `src/app/contact/page.js` | `ContactForm` (intro + direct links with `#schedule`, form → "send with" step: email app / Gmail / Outlook.com) |
-| `/blog` | `src/app/blog/page.js` | `BlogIndex` (header, category pills, featured carousel through every post in the filter, 4-col grid of the rest, 15 per page, numbered pagination). Posts in `lib/blogPosts.js` |
+| `/blog` | `src/app/blog/page.js` | `BlogIndex` (header, category pills, featured carousel through every post in the filter, 4-col grid of the rest, 15 per page, numbered pagination). Posts in `lib/blogPosts.js`. Categories renamed 2026-12-09: Brand & Positioning / Content & Strategy / Film & Production / Platform Insights / AID Perspectives |
 | `/career` | `src/app/career/page.js` | `CareerHero` → `ServiceIncluded` ("Why Social Edge" cards, copy in the page file) → `AboutTeam` (with `lines` + `cta` props) |
 | `/services/*` | one folder per service | see below |
 | all | `src/app/layout.js` | `Navbar`, page, `Footer` (which renders `SayHello` first) inside `SmoothScroll` |
@@ -562,13 +734,19 @@ Notes on the trickier ones:
 - Scoping props added 2026-12-08, all defaulting to the old hardcoded value: `AboutTeam` `body`,
   `AboutFaq` `faqs` and `lines`, `ServiceHero` `eyebrow`/`cta`, `ServiceSplitHero` `cta`, a
   `ServiceGuide` faq chapter's `showCount`/`cta`, and `AboutStats`' per-stat `pad`.
-- **`creative-shoot`, `campaign-shoot`, `event-shoot`, `project-shoot` and `interviews-testimonials`
-  are the worked examples of a self-contained service page.** Copy one of them for the next service
-  rather than a page that still reads from `brandServiceContent.js`.
-- `email-marketing`, `video-editing-animation`, `graphic-designing`, `performance-marketing` and
-  `custom-web-development` (2026-12-09) are **partly** scoped: their stats/included/process/FAQ
-  sections are local but they still spread the shared `GUIDE`. Good templates for the section
-  constants, not for the guide block.
+- **Eleven service pages are fully self-contained**: `creative-shoot`, `campaign-shoot`,
+  `event-shoot`, `project-shoot`, `interviews-testimonials` (2026-12-08), plus
+  `social-media-management`, `original-content-copy`, `campaign-planning`,
+  `brand-launch-rebranding`, `marketing-automation` and `email-marketing` (2026-12-09, second
+  pass). Copy one of them for the next service rather than a page that still reads from
+  `brandServiceContent.js`. `campaign-shoot` is the clearest worked example of the sparse
+  `CHAPTERS` guide override.
+- `video-editing-animation`, `graphic-designing`, `performance-marketing` and
+  `custom-web-development` are **partly** scoped: their included/process/FAQ sections are local, but
+  they still spread the shared `GUIDE` (and `STATS`, plus `EXPLORE` on the first three). Good
+  templates for the section constants, not for the guide block. **They are the only four pages still
+  using `brandServiceContent.js`, and its copy is social media management copy that fits none of
+  them.**
 - Recurring patterns: eyebrow label with a stone dot; masked headline lines that rise in; breadcrumb row on inner pages.
 
 ## 5. Theming (light/dark)
@@ -620,7 +798,8 @@ Notes on the trickier ones:
 - Locations disagree: service pages say Jaipur, Mumbai, Dubai (reference copy); About/Say Hello say Mumbai, Pune, Dubai.
 - Stock media: Unsplash photos (incl. the Careers hero, which should be the real team photo), Mixkit videos, About hero video (Sage Media URL).
 - Draft copy: all FAQ answers, Social Media Management FAQ questions 01–03/10/11, hero copy for Event Shoot / Project Shoot / Interviews & Testimonials, Draft Typer lines 2–3, all hero-panel labels and figures.
-- Blog posts (`lib/blogPosts.js`): 19 placeholder posts. Titles/excerpts of 12 follow the Sage Media reference (excerpts completed where cut off), 4 are invented drafts, 3 are the existing service-guide articles.
+- Blog posts (`lib/blogPosts.js`): **titles, excerpts, categories and slugs are all the owner's as of
+  2026-12-09**; the Sage-reference copy is gone. **Still placeholder: every `date` and `read` value.**
 - Website Development grid shows 10 sites while the eyebrow says 15 (only 10 were visible in the reference).
 - Partner/association slots 02-04 and their logo files; `public/logos` is still empty.
 - Case study `src` images (see "Still open"), the `XX+` hover figures, and every WhatWeDo stat value.
