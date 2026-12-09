@@ -100,7 +100,7 @@ function Featured({ posts }) {
 
         <div className="lg:pr-6">
           <p className="slide-in flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.24em]">
-            <span className="text-edge-stone">{index === 0 ? "Latest" : `No. ${post.no}`}</span>
+            <span className="text-edge-stone">{index === 0 ? "Featured" : `No. ${post.no}`}</span>
             <span className="h-px w-8 bg-graphite" />
             <span className="text-concrete">{post.category}</span>
           </p>
@@ -113,7 +113,7 @@ function Featured({ posts }) {
           <div className="slide-in mt-6 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.24em]">
             <span className="text-concrete">{post.date}</span>
             <Link href={post.href} onMouseEnter={hoverIn} onMouseLeave={hoverOut} className="flex items-center gap-2.5 text-edge-stone">
-              Read
+              Read article
               <ArrowRight size={13} strokeWidth={1.75} className="read-arrow" />
             </Link>
           </div>
@@ -298,7 +298,7 @@ export default function BlogIndex() {
             ))}
           </ul>
           <p className="hidden shrink-0 text-[11px] font-medium uppercase tracking-[0.24em] text-concrete sm:block">
-            {posts.length} posts
+            {posts.length} articles
           </p>
         </div>
 

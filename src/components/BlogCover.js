@@ -28,7 +28,7 @@ export default function BlogCover({ post, className, titleClassName = "text-[cla
       <span className="relative">
         <span className={cn("block max-w-[22ch] font-display leading-[1.15]", titleClassName)}>{post.title}</span>
         <span className="mt-3 flex justify-between text-[9px] font-medium uppercase tracking-[0.2em] text-ink/45">
-          <span>Social Edge · Blog</span>
+          <span>Social Edge · Journal</span>
           <span>{post.read}</span>
         </span>
       </span>

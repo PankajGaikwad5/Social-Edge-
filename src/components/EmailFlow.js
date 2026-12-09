@@ -5,12 +5,14 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, Mail, MailCheck } from "lucide-react";
 
-const FLOWS = ["Welcome series", "Abandoned cart", "Post-purchase", "Win-back"];
+const FLOWS = ["Discovery & Strategy", "Content Ideation", "Production", "Review & Quality Check"];
 // Flight path in a 600 × 480 box: from the send button up to the inbox
 const ROUTE = "M150 345 C180 300 220 262 300 222 S392 200 420 206";
 const RING = 2 * Math.PI * 44;
+// The ring counts completed stages, not a percentage: the dial reads 06 STAGES
+const TOTAL_STAGES = 6;
 
-// Each loop: the next lifecycle flow lights up, the campaign sends, envelopes fly to the inbox and the open rate climbs
+// Each loop: the next process step lights up, work goes out and the stage counter climbs
 export default function EmailFlow() {
   const rootRef = useRef(null);
 
@@ -23,11 +25,11 @@ export default function EmailFlow() {
       const flows = gsap.utils.toArray(".mail-flow");
       const ring = root.querySelector(".mail-ring");
       const rate = root.querySelector(".mail-rate");
-      const open = { v: 0 };
+      const stage = { v: 0 };
 
-      const setRate = () => {
-        rate.textContent = `${Math.round(open.v)}%`;
-        ring.style.strokeDashoffset = RING * (1 - open.v / 100);
+      const setStage = () => {
+        rate.textContent = String(Math.round(stage.v)).padStart(2, "0");
+        ring.style.strokeDashoffset = RING * (1 - stage.v / TOTAL_STAGES);
       };
 
       const place = (el, p) => {
@@ -46,7 +48,7 @@ export default function EmailFlow() {
             flows.forEach((el, i) => el.classList.toggle("is-on", i === flow));
             flow = (flow + 1) % FLOWS.length;
           })
-          .set(open, { v: 0, onComplete: setRate })
+          .set(stage, { v: 0, onComplete: setStage })
           .to(".mail-send", { scale: 0.95, duration: 0.15, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.5);
 
         envelopes.forEach((el, i) => {
@@ -59,7 +61,7 @@ export default function EmailFlow() {
             .to(fly, { p: 1, duration: 1.5, ease: "sine.inOut", onUpdate: () => place(el, fly.p) }, at)
             .to(el, { opacity: 0, duration: 0.3 }, at + 1.25)
             .to(".mail-inbox", { scale: 1.14, duration: 0.18, ease: "sine.out", yoyo: true, repeat: 1 }, at + 1.4)
-            .to(open, { v: 14 * (i + 1), duration: 0.6, ease: "sine.out", onUpdate: setRate }, at + 1.45);
+            .to(stage, { v: 2 * (i + 1), duration: 0.6, ease: "sine.out", onUpdate: setStage }, at + 1.45);
         });
 
         loop.to({}, { duration: 1.6 });
@@ -67,8 +69,8 @@ export default function EmailFlow() {
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         flows[1].classList.add("is-on");
-        open.v = 42;
-        setRate();
+        stage.v = TOTAL_STAGES;
+        setStage();
       });
 
       return () => mm.revert();
@@ -85,9 +87,9 @@ export default function EmailFlow() {
       <span className="pointer-events-none absolute -right-10 -top-10 size-96 rounded-full bg-edge-stone/20 blur-3xl" />
       <span className="pointer-events-none absolute -bottom-24 left-[10%] size-96 rounded-full bg-white/5 blur-3xl" />
 
-      {/* Lifecycle flows */}
+      {/* Creative process */}
       <div className="absolute left-[14%] top-[17%]">
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Lifecycle flows</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Our creative process</p>
         <ul className="mt-3 space-y-2.5">
           {FLOWS.map((name, i) => (
             <li key={name} className={`mail-flow group flex items-center gap-2.5 text-[11px] text-white/45 transition-colors duration-500 [&.is-on]:text-white ${i === 1 ? "is-on" : ""}`}>
@@ -100,7 +102,7 @@ export default function EmailFlow() {
         </ul>
       </div>
 
-      {/* Open-rate ring */}
+      {/* Stage ring */}
       <div className="absolute right-[14%] top-[15%] flex aspect-square w-[19%] items-center justify-center">
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90">
           <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="5" />
@@ -118,8 +120,8 @@ export default function EmailFlow() {
           />
         </svg>
         <span className="text-center">
-          <span className="mail-rate block font-display text-[clamp(1rem,1.6vw,1.5rem)] leading-none text-white">0%</span>
-          <span className="mt-1 block text-[7px] font-bold uppercase tracking-[0.2em] text-white/50">Open rate</span>
+          <span className="mail-rate block font-display text-[clamp(1rem,1.6vw,1.5rem)] leading-none text-white">00</span>
+          <span className="mt-1 block text-[7px] font-bold uppercase tracking-[0.2em] text-white/50">Stages</span>
         </span>
       </div>
 
@@ -141,13 +143,13 @@ export default function EmailFlow() {
 
       {/* Send button */}
       <span className="mail-send absolute left-[14%] top-[69%] flex h-9.5 items-center gap-2 rounded-full bg-edge-stone-60 px-6 text-[11px] font-bold text-ink">
-        Send campaign
+        Explore Our Work
         <ArrowRight size={12} strokeWidth={2} />
       </span>
 
       <div className="absolute inset-x-[14%] bottom-[12%] flex items-center justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Klaviyo · Mailchimp · HubSpot</span>
-        <span className="text-[10px] text-edge-stone-60">₹40 revenue / ₹1 sent</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">Strategy · Content · Production</span>
+        <span className="text-[10px] text-edge-stone-60">MADE FOR THE DESIGN INDUSTRY</span>
       </div>
     </div>
   );

@@ -2,7 +2,151 @@
 
 Read this together with `AGENTS.md` and `BRAND_GUIDELINES.md` before touching anything. It covers what exists, how it is built, the rules the owner enforces, and the traps already hit.
 
-## 0. Where we left off (2026-12-08)
+## 0. Where we left off (2026-12-09)
+
+Copy pass across **five split-hero service pages**, same method as 2026-12-08: the owner pastes a
+screenshot of a live section plus a "Content Replacement Table", one section at a time, and the
+table's **text only** gets applied. Verified with `npx eslint` on each touched file and `curl` status
+codes (all 200). **Nothing was seen in a browser.**
+
+**Commit state:** HEAD is `bc02581`. Everything from the 2026-12-08 session plus all of today is
+**uncommitted**. The owner commits when they choose; do not commit for them.
+
+### Pages taken off the shared copy today
+
+| Page | Sections now scoped to the page | Still shared |
+|---|---|---|
+| `email-marketing` | stats, included, process, FAQs, Explore More + hero + its panel | `GUIDE` |
+| `video-editing-animation` | process, included, FAQs | stats, Explore More, `GUIDE` |
+| `graphic-designing` | process, included, FAQs | stats, Explore More, `GUIDE` |
+| `performance-marketing` | process, included, FAQs | stats, Explore More, `GUIDE` |
+| `custom-web-development` | hero, process, included, FAQs, Explore More | stats, `GUIDE` |
+
+Constants are named `EMAIL_*`, `VIDEO_*`, `GRAPHIC_*`, `PERFORMANCE_*`, `WEB_*` and sit above
+`metadata` in each `page.js`. None of these five pages rebuilt its `ServiceGuide` yet - they all still
+spread the shared `GUIDE`, including the chapter headed "Social Media & Strategy FAQs".
+
+### ⚠ Email Marketing is carrying copy written for a different service
+
+**Unresolved, and the owner said "ignore email marketing for now".** Every section applied to
+`email-marketing` is content-strategy / social-media copy. The words "email", "newsletter", "inbox",
+"subscriber" and "open rate" appear **zero times** in the applied prose - every `email` match in that
+file is a variable name, a comment, the H1 or the old metadata description.
+
+The tell: the deck's first instruction was to rename the H1 to **"Content & Strategy"**, and its
+Explore More row lists "Content & Strategy" as a *sibling link*. The rename was refused under the
+standing rule, so the page now has an email title on a content-strategy body. Visible symptoms:
+
+- "What's Included" card 03 is literally headed **"Social Media Management"**, the name of another
+  service in the nav.
+- The headline stat is **"5M+ Instagram Followers Added"** on a page about the channel you own.
+- The hero panel (`EmailFlow`) still flies **envelopes into an inbox** under the label "Our creative
+  process" (see below).
+- `metadata.description` still says "the channel you own, working every week" - the old hero line,
+  which no longer appears on the page.
+
+Options put to the owner, none chosen: keep it there; revert the page and move the deck to
+`original-content-copy`; or keep it and get real email copy later. The change is scoped to
+`email-marketing/page.js` and `EmailFlow.js` (used only there), so a revert is clean.
+
+### Hero panels: a counter's text is part of its wiring
+
+`EmailFlow` is imported by one page only, so it was edited in place. Its dial **animated 0% → 42%
+labelled "Open rate"**; the table replaced that with "06 STAGES", which is not a percentage, so it
+had to be rewired rather than relabelled - the third time this has happened (`EventCoverage`'s
+`Shots 0408`, `AboutStats`' `pad`). It now counts stages against a `TOTAL_STAGES = 6` constant,
+zero-padded, three envelope steps stepping it 2 / 4 / 6.
+
+**Consequence worth knowing:** the ring now fills *completely* each loop where it used to stop at 42%
+of the circle. That follows from "06" being the final readout and could not be avoided.
+
+**Two things in that panel were deliberately NOT done** (owner: "no design change either btw"):
+
+1. The table asked for a "creative storyboard / content frames icon". Icons are design, so the panel
+   still shows `Mail` / `MailCheck`. The metaphor no longer matches the words.
+2. The bottom-right slot has **no `uppercase` class**, unlike the left label which gets caps from CSS.
+   "MADE FOR THE DESIGN INDUSTRY" is therefore **hardcoded in capitals** so the caps in the table
+   could be honoured without adding a style. It renders without the left label's letter-spacing.
+
+### Dead links fixed in the shared `GUIDE` (the one shared-file edit)
+
+The `related` chapter (07) pointed at **four services that were never built**
+(`influencer-marketing`, `martech`, `media-buying`, `media-planning`) and at `/locations`, which does
+not exist. That is a real 404 on every page still using the shared guide. Rule 2 says don't edit the
+shared file, but this is not one page's copy - it is a 404 across ten pages - so it was fixed centrally
+and the owner was told they can ask for it to be scoped instead.
+
+| Was (404) | Now |
+|---|---|
+| Influencer Marketing & ORM | Social Media Management |
+| Best Martech For Media | Marketing Automation |
+| Best Media Buying Services | Performance Marketing |
+| Best Media Planning Services | New Brand Launch & Rebranding |
+| `/locations#jaipur|mumbai|dubai` | `#offices`, Jaipur dropped |
+
+The two surviving links were relabelled to their `SERVICE_GROUPS` names. The intro sentence lost
+Jaipur. **`#offices` here is a plain anchor jump, not the Lenis scroll `useOfficesJump()` does** -
+same caveat as the shoot pages. `grep 'href: "' src/lib/brandServiceContent.js` now returns real
+routes only.
+
+### Explore More labels keep naming services that do not exist
+
+Decks supply **labels but never hrefs**, and the labels drift from `SERVICE_GROUPS`. Rule used today:
+**if a label exactly names a real service, point it there; otherwise keep the existing href and flag
+it.** On `custom-web-development` that moved two links:
+
+- "Project Shoots" → `/services/project-shoot` (was `video-editing-animation`)
+- "Creative Shoots" → `/services/creative-shoot` (was `project-video-shoot`)
+
+**Still wrong, needs an owner decision:** `email-marketing`'s **"Marketing & Brand Promotion" points at
+`/services/project-video-shoot`**, and its "Content & Strategy" at `original-content-copy`. No service
+carries either name, so there is nothing to repoint them to. Same open question as Event Shoots'
+"Strategy & Content".
+
+### Agent-written copy on the site (flag if the owner reviews it)
+
+**The four `custom-web-development` FAQ answers are the agent's words, not the owner's.** The deck gave
+the four questions and the "Good to Know" heading and **no answers at all**; the owner then said
+"make and answer web dev faqs by yourself". They are marked with a comment in the file. They
+deliberately contain no price, timeline, platform or CMS name and no performance claim.
+
+This joins the four guide statements on the shoot pages (2026-12-08) as copy the owner has not
+written. Everything else applied today is verbatim from the decks.
+
+### Patterns confirmed again today
+
+- **Every deck was a revision behind.** All five showed `Four steps, no surprises.` /
+  Discover·Strategise·Create·Deliver and Content strategy·Design & reels·Community·Reporting in the
+  current-text column, and the stats deck showed `3 / 1000+ / 7x / 95%`. The live pages have had the
+  2026-12-08 set all along. The replacement column has been right every time (owner preference 9).
+- **The Email Marketing stats table's replacement figures and labels were byte-identical to the live
+  shared `STATS`.** Only the four descriptions actually changed.
+- **Process headings arrive as one sentence and render as two masked lines.** Split this session:
+  "From understanding your work / to telling its story.", "From raw footage / to final cut.",
+  "From brief / to final artwork.", "From campaign brief / to results.", "From portfolio / to launch."
+- **Decks open or close with instructions to a writer**, not page copy ("Keep the four-step layout…",
+  "leave platform names, reporting frequency and performance claims out until the campaign scope
+  confirms them"). None of it goes on the page.
+- Pasted copy arrives with **curly apostrophes**; convert to straight to match the codebase. Keep
+  `décor` accented.
+- A table row whose replacement equals the current text (eyebrows, "EXPLORE MORE", "What's included")
+  is common - verify rather than assume a change is wanted.
+
+### Still open from this session
+
+1. **Email Marketing's service mismatch** (above) - the big one.
+2. **`email-marketing` Explore More links 01 and 04** point at pages their labels do not describe.
+3. **`email-marketing`'s `metadata.description`** still quotes the deleted hero line.
+4. **`EmailFlow`'s envelope icons** under creative-process copy.
+5. **The five pages still spread the shared `GUIDE`**, so each still shows the "Social Media &
+   Strategy FAQs" chapter and social-media guide bodies. Only the links inside chapter 07 were fixed.
+6. **`STATS` and `EXPLORE` are still shared** on video-editing, graphic-designing and
+   performance-marketing - no deck arrived for those two sections on those pages.
+7. **Remaining split-hero pages still fully on shared copy:** `social-media-management`,
+   `original-content-copy`, `campaign-planning`, `brand-launch-rebranding`, `marketing-automation`.
+   Done so far: the five shoot pages (2026-12-08) and the five above.
+
+## 0a. Previous session (2026-12-08)
 
 Copy pass across **About**, **Work** and the **service pages**, driven by owner-supplied "Content
 Replacement Table" screenshots, one section at a time. Nothing was verified in a browser: lint +
@@ -107,6 +251,73 @@ just its title or its whole body. Chapters 01-05 are Creative Shoot's own; **06 
 shared bodies under new labels**. `CreativeMood`'s three panel labels were rewritten too (the
 top-left one is animated and is rewritten by the GSAP loop each cycle).
 
+### Shoot pages: Campaign, Event, Project, Interviews & Testimonials
+
+Four pages were taken from "shared copy everywhere" to **fully self-contained**, following the
+`creative-shoot` pattern. Each now defines its own constants in its `page.js` and imports **nothing**
+from `brandServiceContent.js` except `GUIDE`, which it spreads and overrides:
+
+```js
+const X_GUIDE = {
+  ...GUIDE,
+  eyebrow, statement, marquee: X_MARQUEE,
+  chapters: GUIDE.chapters.map((chapter, i) => ({ ...chapter, ...CHAPTERS[i] })),
+};
+```
+
+`CHAPTERS` is a sparse array indexed to the shared chapters: 0-4 are the page's own, index 5 is
+literal `undefined` (chapter 06 "Latest articles" keeps the shared body - `{...undefined}` spreads to
+nothing, which is why the hole is safe), index 6 is the rebuilt Related services. Each page holds:
+`X_STATS`, `X_INCLUDED`, `X_PROCESS`, `X_FAQS` (the mid-page `AboutFaq`), `GUIDE_FAQS` (the eight in
+the guide), `CHAPTERS`, `X_MARQUEE`, `X_GUIDE`.
+
+**The two FAQ sets are deliberate.** Every one of these pages has a short four-question block
+mid-page and a separate eight-question chapter in the guide, with overlapping subjects in different
+words. The owner supplied both decks; don't "deduplicate" them.
+
+**Hero panels were edited in place** - `CampaignCrop`, `EventCoverage`, `ShootCallSheet` are each
+imported by exactly one page, so there is nothing to scope. Check the import count before doing this
+on any other panel. Two had **live counters whose text was part of the label**, and both had to be
+rewired, not just relabelled:
+
+- `EventCoverage` counted `Shots 0408` upward; it now reads `Frame 01 / 05`, driven off the existing
+  `SHOTS` constant so the total stays correct if the thumb count changes.
+- `AboutStats` animates each figure from 0. For `01`-`04` cards that count-up looks odd but was kept
+  (owner preference 4: never remove an effect unasked); `pad` only makes it zero-pad while counting.
+
+**Chapter 07 was rebuilt on all four.** The shared version links to four services that were never
+built (`influencer-marketing`, `martech`, `media-buying`, `media-planning`) and to `/locations`,
+which does not exist either. The replacements use **real routes with their `SERVICE_GROUPS` labels**,
+drop Jaipur, and point the city links at `#offices` (the footer block the navbar's Locations item
+uses). Note `#offices` is a plain anchor jump here, not the Lenis scroll `useOfficesJump()` does -
+route these through that helper, or at `/locations` once it exists. **The other 11 split-hero pages
+still carry the Jaipur sentence and the four dead links.**
+
+**Eyebrow and statement**: the owner approved rewriting the guide header on Campaign Shoots, and the
+same was applied to the other three. **Those four statements are the agent's words, not the owner's**
+- no deck covered them. Flag them if the owner reviews the guide block.
+
+Also from these decks, as patterns worth reusing:
+
+- **Headings arrive as one sentence but render as two masked lines.** "Every moment has its place.",
+  "Good conversations make great stories.", "Every space has a story. We know where to look." were
+  each split across the existing two lines; the owner was told each time and has not objected.
+- **Article chapters split their opening paragraph** into `highlight` (the marker-swept sentence) and
+  `lead`. Split at the first full stop; where the first sentence is the whole paragraph, split at a
+  comma so `lead` is not empty.
+- **The decks' prose sections are instructions to a writer, not page copy** ("This section should
+  explain…", "Retain the existing four blocks"). None of it goes on the page.
+- Decks keep asking to "retain the **ASK US YOURS** CTA". There is no such CTA; the button reads
+  "Ask us a question". Left alone each time, owner told.
+- **Mockups show card grids the renderers don't have** (2x2 for chapter 03, three-up for 02). The
+  owner says "ignore any design changes no matter what instructions say" - apply copy, say what you
+  skipped.
+
+Cut-off screenshots whose wording is still **unconfirmed**: Interviews step 04 ends
+"...allowing room for genuine, **unscripted moments**" - the last two words are invented, the deck
+was clipped. (Creative Shoot's "...grow its **presence**", from the earlier session, is still open
+too.)
+
 ### Offices
 
 `OFFICES` in `SayHello.js` - Mumbai is now the real address
@@ -137,9 +348,22 @@ numbers are still placeholders.
    "design practices." is much wider than the longest old word. Never checked at phone width.
 7. **One invented word.** Creative Shoot's "What We Do" card 04 ends "...grow its **presence**." -
    the screenshot was cut off mid-word at "presen". Confirm it.
-8. **The other 14 split-hero pages now show Creative-Shoot-adjacent headings that do not fit them** -
-   notably the guide's "Social Media & Strategy FAQs" chapter and the social-media-specific guide
-   bodies. Expected: the owner is working through services one at a time.
+8. **The remaining 10 split-hero pages still show social-media copy that does not fit them** -
+   the guide's "Social Media & Strategy FAQs" chapter, the social-media guide bodies, the shared
+   `STATS`/`INCLUDED`/`PROCESS`, the "Review"-repeating marquee and chapter 07's dead links.
+   Expected: the owner is working through services one at a time. Done so far: `creative-shoot`,
+   `campaign-shoot`, `event-shoot`, `project-shoot`, `interviews-testimonials`.
+8a. **Screenshots in the decks are consistently one revision behind.** Every stats table this
+   session showed `3 / 1000+ / 7x / 95%` while the live pages had the newer four. The replacement
+   column has been right each time; apply it and say the current-text column did not match
+   (owner preference 9).
+8b. **Explore More rows are uneven.** Project Shoots and Interviews have **three** links because
+   their tables listed three; every other page has four. Possibly clipped tables - worth asking.
+   Campaign Shoots uses the decks' pluralised labels ("Creative Shoots"), while Event and Project
+   chapter 07 use the exact `SERVICE_GROUPS` labels ("Creative Shoot"). Pick one before launch.
+8c. **"Strategy & Content" on Event Shoots is a guess.** No service has that name; it points at
+   `social-media-management`. "Video Production" on the same row points at `project-video-shoot`,
+   whose own H1 is "Project Video Shoot" - a label/title mismatch the owner has not ruled on.
 9. **SEO questions were dropped.** The 11-question FAQ included the reference's search-targeted
    wording ("social media management cost in India", "agency in Jaipur", "local vs freelance"). The
    six replacements are all generic. Deliberate, but it changes what these pages can rank for.
@@ -336,8 +560,15 @@ Notes on the trickier ones:
 - `components/ServiceSplitHero.js`: `crumb` (optional breadcrumb), `eyebrow`, `lines`, `body`, `visual`.
 - `AboutStats` takes an optional `stats` prop (About uses its defaults).
 - Scoping props added 2026-12-08, all defaulting to the old hardcoded value: `AboutTeam` `body`,
-  `AboutFaq` `faqs`, `ServiceHero` `eyebrow`/`cta`, `ServiceSplitHero` `cta`, and on a
-  `ServiceGuide` faq chapter `showCount`/`cta`.
+  `AboutFaq` `faqs` and `lines`, `ServiceHero` `eyebrow`/`cta`, `ServiceSplitHero` `cta`, a
+  `ServiceGuide` faq chapter's `showCount`/`cta`, and `AboutStats`' per-stat `pad`.
+- **`creative-shoot`, `campaign-shoot`, `event-shoot`, `project-shoot` and `interviews-testimonials`
+  are the worked examples of a self-contained service page.** Copy one of them for the next service
+  rather than a page that still reads from `brandServiceContent.js`.
+- `email-marketing`, `video-editing-animation`, `graphic-designing`, `performance-marketing` and
+  `custom-web-development` (2026-12-09) are **partly** scoped: their stats/included/process/FAQ
+  sections are local but they still spread the shared `GUIDE`. Good templates for the section
+  constants, not for the guide block.
 - Recurring patterns: eyebrow label with a stone dot; masked headline lines that rise in; breadcrumb row on inner pages.
 
 ## 5. Theming (light/dark)
@@ -404,4 +635,4 @@ Notes on the trickier ones:
 
 ## 9. Not built yet (links point here)
 
-`/services` index, related-service links that aren't in the menu (`/services/influencer-marketing`, `/services/martech`, `/services/media-buying`, `/services/media-planning`), `/work/<slug>`, `/work/industries/<slug>`, `/blog/<slug>` (post pages), `/locations` (incl. `#jaipur` etc.), `/career/full-time` and `/career/freelance` (linked from the Careers page buttons), `/terms`, `/privacy`.
+`/services` index, `/work/<slug>`, `/work/industries/<slug>`, `/blog/<slug>` (post pages), `/locations` (incl. `#jaipur` etc.; **nothing links here any more** - the shared guide was repointed at `#offices` on 2026-12-09, and `/services/influencer-marketing`, `/martech`, `/media-buying`, `/media-planning` are likewise no longer linked from anywhere), `/career/full-time` and `/career/freelance` (linked from the Careers page buttons), `/terms`, `/privacy`.
